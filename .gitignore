@@ -30,3 +30,6 @@ pnpm-debug.log*
 graphify-out/cache/hook_sessions/
 graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
 graphify-out/cache/last_query_stamp
+# graphify: stato della singola build (percorsi assoluti, orari) e analisi rigenerata a ogni run
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_analysis.json

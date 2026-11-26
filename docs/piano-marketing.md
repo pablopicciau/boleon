@@ -52,8 +52,12 @@ Ha ragione: è **esattamente** il pezzo che manca, e questo piano serve a costru
 4. **Contenuti nuovi sul sito**: nuove opere con descrizioni, dimensioni, articoli. → [§6](#6-il-sito-cosa-aggiungere-nel-tempo)
 5. **Misurare ogni mese** cosa rispondono le AI e correggere le fonti. → [§9](#9-il-test-mensile-sulle-ai)
 
-**Le prime 5 azioni (questa settimana)**
+**Le prime azioni (questa settimana)**
 
+- [ ] 👤 **PRIMA DI TUTTO — sbloccare i robot delle AI su Cloudflare** (10 minuti). Oggi Cloudflare
+      **blocca** i robot di ChatGPT (GPTBot), Claude (ClaudeBot) e **Perplexity** (PerplexityBot): per
+      Perplexity il sito è invisibile. In più dice a Gemini e Apple di non usare il sito. È una
+      protezione che Cloudflare attiva da sola sui domini nuovi. → [§8.0](#80-cloudflare-sbloccare-i-robot-delle-ai-10-minuti)
 - [ ] 👤 **URGENTE, se ti interessa**: [Premio Mestre di Pittura 2027](https://www.premiomestredipittura.eu/iscrizione). Iscrizione solo online **entro domenica 29 novembre 2026**, quota 50 €. È aperto ad artisti da tutta Italia e dall'estero, senza limiti di età o di stile. La mostra dei finalisti si tiene al MUVE di Mestre dal 9 aprile al 16 maggio 2027. Leggi il regolamento ufficiale prima di pagare, e chiedi alla segreteria se puoi esporre col nome d'arte. → [§5.3 C2](#c2-premi-e-open-call-seri)
 - [ ] 👤 **Bing Webmaster Tools** (10 minuti: importi tutto da Google Search Console). → [§8.1](#81-bing-webmaster-tools-10-minuti)
 - [ ] 👤 **Cloudflare → Crawler Hints** acceso (2 minuti: avvisa Bing a ogni modifica del sito). → [§8.2](#82-cloudflare-crawler-hints-2-minuti)
@@ -72,7 +76,7 @@ Ha ragione: è **esattamente** il pezzo che manca, e questo piano serve a costru
 | **ChatGPT** (ricerca) | Il proprio robot (OAI-SearchBot) più motori di ricerca partner, storicamente Bing | Bing Webmaster Tools, robots.txt aperto (fatto) |
 | **Copilot** (Microsoft) | Indice di Bing | Bing Webmaster Tools |
 | **Claude** (ricerca web) | Secondo le analisi pubblicate nel 2025, Brave Search | Nessun pannello di iscrizione: Brave scopre i siti dai link → servono link esterni |
-| **Perplexity** | Il proprio indice (PerplexityBot) più altre fonti | robots.txt aperto (fatto), fonti esterne |
+| **Perplexity** | Il proprio indice (PerplexityBot) più altre fonti | ⚠️ Oggi PerplexityBot è **bloccato da Cloudflare**: va sbloccato (§8.0). Poi fonti esterne |
 
 Conseguenza pratica: **non basta Google**. Più posti diversi parlano di te, più è facile che
 *ogni* assistente ti trovi.
@@ -159,6 +163,7 @@ Aggiornato al 26 novembre 2026. Nessuna azione richiesta da parte tua.
   la tua storia in inglese e in italiano e le descrizioni complete. Contiene la precisazione
   "da non confondere con lo scrittore Roberto Bolaño".
 - **robots.txt**: i robot di tutte le AI sono benvenuti (OpenAI, Anthropic, Perplexity, Google, Apple, Microsoft…).
+  ⚠️ Però Cloudflare oggi ne blocca alcuni per conto suo: va sistemato dal pannello (§8.0).
 - **Traduzioni vere in 6 lingue** della tua storia, delle descrizioni delle opere e del testo sulle
   stampe. ⚠️ Prima le pagine in inglese, spagnolo e nelle altre lingue mostravano questi testi **in
   italiano**, perché la traduzione automatica non funzionava più. Ora le traduzioni sono salvate nel
@@ -486,6 +491,38 @@ proprio questo che le AI raccolgono.
 
 ## 8. Compiti tecnici una tantum (passo-passo)
 
+### 8.0 Cloudflare: sbloccare i robot delle AI (10 minuti)
+
+**Cosa succede oggi** (verificato il 26 novembre 2026):
+- Cloudflare risponde "accesso negato" (errore 403) ai robot **GPTBot** (OpenAI), **ClaudeBot**
+  (Anthropic) e **PerplexityBot** (il motore di ricerca di Perplexity).
+- Cloudflare aggiunge in cima al robots.txt un blocco suo ("Cloudflare Managed content"): dice a
+  GPTBot, ClaudeBot, **Google-Extended** (Gemini), **Applebot-Extended** (Apple), CCBot, Amazonbot e
+  altri di **non** usare il sito. È l'opposto di quello che chiede il nostro robots.txt.
+- I robot di ricerca di ChatGPT (OAI-SearchBot) e di Claude (Claude-SearchBot) e Googlebot invece
+  passano.
+
+**La scelta (è tua)**: i robot "Training" leggono il sito per **addestrare** i modelli futuri. È così
+che un'AI "conosce" un nome anche senza cercarlo. Vuol dire però che i testi e le immagini delle opere
+possono finire nei dati di addestramento.
+- **Strada A — tutto aperto (consigliata per il tuo obiettivo)**: Search, Agent e Training su
+  "consenti". Massima visibilità ovunque, Gemini compreso.
+- **Strada B — compromesso**: Search e Agent su "consenti" (sblocca Perplexity e le risposte delle
+  AI), Training su "Disallow" (niente addestramento). Costo: i modelli futuri impareranno di te solo
+  da altre fonti, e Gemini potrebbe usare meno il sito nelle sue risposte.
+
+**Come fare** (menu come li chiama la guida di Cloudflare):
+- [ ] 1. **dash.cloudflare.com** → scegli il dominio **boleon.it**.
+- [ ] 2. Menu **Security → Settings** → filtra per **Bot traffic** → **AI Crawler and Agent access
+      policies**: imposta **Search** e **Agent** su **Allow**; **Training** come hai scelto (strada A:
+      consenti; strada B: Disallow) → **Save**.
+- [ ] 3. Menu **AI Crawl Control** → scheda **Security** → tabella **Crawlers**: nella colonna
+      **Actions** scegli **Allow** per ogni robot bloccato, almeno **PerplexityBot** (strada A anche
+      GPTBot, ClaudeBot e gli altri).
+- [ ] 4. Se tutte le policy sono su "consenti", Cloudflare smette da solo di aggiungere il suo blocco
+      al robots.txt. Con la strada B il blocco resta solo per l'addestramento: è normale.
+- [ ] 5. Scrivimi "fatto": 🤖 verifico io da qui che i robot passino e che il robots.txt sia giusto.
+
 ### 8.1 Bing Webmaster Tools (10 minuti)
 
 Bing alimenta **Copilot** e una parte delle ricerche di **ChatGPT**.
@@ -600,7 +637,7 @@ AI di Boleòn e **da dove** lo hanno preso.
 
 | Settimana | 👤 Tu | 🤖 Claude |
 |---|---|---|
-| **1** (fino al 6 dic) | Premio Mestre (se vuoi, entro il 29/11) · Bing Webmaster Tools · Crawler Hints · bio Instagram · dimensioni delle 3 opere · decisione sulla tiratura | Dimensioni e tiratura sul sito e nei dati strutturati |
+| **1** (fino al 6 dic) | **Cloudflare: sblocco robot AI (§8.0)** · Premio Mestre (se vuoi, entro il 29/11) · Bing Webmaster Tools · Crawler Hints · bio Instagram · dimensioni delle 3 opere · decisione sulla tiratura | Verifica dei robot sbloccati · dimensioni e tiratura sul sito e nei dati strutturati |
 | **2** | Account business Pinterest + codice di verifica · 3 bacheche · primi 10 pin · Google Alerts | Codice Pinterest sul sito · sitemap delle immagini |
 | **3** | Canale YouTube + primi 2 Shorts (mani che dipingono) · profilo Behance · profili in Keystatic | Cartella stampa (/stampa) |
 | **4** | Profili Saatchi Art + Artmajeur · titoli e dimensioni delle 5 foto in attesa | Schede delle 5 nuove opere, descrizioni e traduzioni |
@@ -855,6 +892,8 @@ boleon.it
 - Claude e Brave Search: [TechCrunch](https://techcrunch.com/2025/03/21/anthropic-appears-to-be-using-brave-to-power-web-searches-for-its-claude-chatbot/) · [Simon Willison](https://simonwillison.net/2025/Mar/21/anthropic-use-brave/)
 - Dati strutturati ProfilePage: [Google](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
 - Crawler Hints e IndexNow: [Cloudflare](https://developers.cloudflare.com/cache/about/crawler-hints/)
+- Robot delle AI su Cloudflare: [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/features/manage-ai-crawlers/) · [robots.txt gestito](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) · [Bot Preference Sync](https://blog.cloudflare.com/bot-preference-sync/)
+- Cosa controlla Google-Extended (addestramento e risposte di Gemini, non la ricerca Google): [Search Engine Roundtable](https://www.seroundtable.com/google-extended-seo-36865.html) · [Marie Haynes](https://www.mariehaynes.com/should-you-use-google-extended-in-robots-txt/)
 - Requisiti delle voci di Wikidata: [Wikidata](https://www.wikidata.org/wiki/Wikidata:Items)
 - Saatchi Art, condizioni per gli artisti: [Saatchi Art](https://www.saatchiart.com/en-ch/whysell)
 - Piattaforme online per vendere arte: [Artdom](https://artdom.com.ua/en/blog/top-6-onlajn-galerej-dlya-prodazhu-kartin-ta-skulptur)
