@@ -5,6 +5,7 @@ import { fr } from './fr';
 import { zh } from './zh';
 import { hi } from './hi';
 import { ar } from './ar';
+import contentMemory from './content-translations.json';
 
 export type Locale = 'it' | 'en' | 'es' | 'fr' | 'zh' | 'hi' | 'ar';
 
@@ -61,13 +62,40 @@ export function switchLocalePath(currentPath: string, from: Locale, to: Locale):
   return localizePath(to, path);
 }
 
-/** Picks the value for a locale from a localized record, falling back to Italian. */
+// Memoria di traduzione (content-translations.json): Keystatic salva solo
+// l'italiano, quindi le traduzioni dei testi (storia, descrizioni, stampe…)
+// vivono lì, legate al testo italiano esatto. Indice costruito al primo uso.
+type MemoryEntry = { source: string } & Partial<Record<Locale, string>>;
+const normalizeText = (text: string) => text.replace(/\r\n?/g, '\n').trim();
+let memoryIndex: Map<string, MemoryEntry> | undefined;
+
+function rememberedTranslation(source: string, locale: Locale): string {
+  memoryIndex ??= new Map(
+    (contentMemory.entries as MemoryEntry[]).map((entry) => [normalizeText(entry.source), entry])
+  );
+  return memoryIndex.get(normalizeText(source))?.[locale] ?? '';
+}
+
+/** Only a real translation for the locale (from the record or the translation memory), never the Italian fallback. */
+export function localizedOnly(
+  values: Partial<Record<Locale, string | null>> | undefined,
+  locale: Locale
+): string {
+  if (!values) return '';
+  const own = values[locale];
+  if (own) return own;
+  const source = values[defaultLocale];
+  if (!source || locale === defaultLocale) return '';
+  return rememberedTranslation(source, locale);
+}
+
+/** Picks the value for a locale from a localized record (or the translation memory), falling back to Italian. */
 export function pickLocalized(
   values: Partial<Record<Locale, string | null>> | undefined,
   locale: Locale
 ): string {
   if (!values) return '';
-  return values[locale] || values[defaultLocale] || '';
+  return localizedOnly(values, locale) || values[defaultLocale] || '';
 }
 
 export function formatPrice(eur: number, locale: Locale): string {

@@ -1,8 +1,9 @@
 ---
+import { officialProfiles } from '../../lib/profiles';
 import Base from '../../layouts/Base.astro';
 import settings from '../../lib/settings';
 import Wordmark from '../Wordmark.astro';
-import { artistPerson, artistSummary } from '../../lib/artistSchema';
+import { artistProfilePage, artistSummary } from '../../lib/artistSchema';
 import { pickLocalized, useTranslations, type Locale } from '../../i18n';
 
 interface Props {
@@ -38,10 +39,22 @@ const blocks: Block[] = story
 const description = artistSummary(locale);
 
 const site = Astro.site ?? new URL('https://boleon.it');
-const schema = {
-  ...artistPerson(locale, site),
-  mainEntityOfPage: new URL(Astro.url.pathname, site).href,
-};
+const schema = artistProfilePage(locale, site, new URL(Astro.url.pathname, site).href);
+
+// Scheda con i fatti essenziali, visibile: è la parte che giornalisti, gallerie
+// e AI leggono e citano (stesse informazioni dei dati strutturati)
+const instagramHandle = settings.instagram
+  ? `@${settings.instagram.replace(/\/+$/, '').split('/').pop()}`
+  : '';
+const profiles = officialProfiles();
+const facts: { label: string; value: string }[] = [
+  { label: t('artist.factName'), value: settings.artistName },
+  { label: t('artist.factNationality'), value: t('artist.factNationalityValue') },
+  { label: t('artist.factStyle'), value: t('artist.factStyleValue') },
+  { label: t('artist.factMedium'), value: t('artist.factMediumValue') },
+  { label: t('artist.factIdentity'), value: t('artist.factIdentityValue') },
+  { label: t('artist.factWorks'), value: t('artist.factWorksValue') },
+];
 ---
 
 <Base locale={locale} title={t('nav.artist')} description={description} schema={schema}>
@@ -62,5 +75,46 @@ const schema = {
         </div>
       )
     }
+
+    <aside class="mt-16 border-t border-neutral-300/60 pt-10" aria-labelledby="artist-facts">
+      <h2 id="artist-facts" class="font-hand text-3xl sm:text-4xl">{t('artist.factsTitle')}</h2>
+      <p class="mt-4 leading-relaxed opacity-80">{description}</p>
+      <dl class="mt-6 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+        {
+          facts.map((f) => (
+            <>
+              <dt class="font-semibold tracking-wide opacity-60">{f.label}</dt>
+              <dd class="opacity-90">{f.value}</dd>
+            </>
+          ))
+        }
+        <dt class="font-semibold tracking-wide opacity-60">{t('artist.factLinks')}</dt>
+        <dd class="opacity-90">
+          <a href={site.href} class="underline underline-offset-4">{site.host}</a>
+          {
+            profiles.map((p) => (
+              <>
+                {' · '}
+                <a href={p.url} rel="me noopener" target="_blank" class="underline underline-offset-4">
+                  {p.url === settings.instagram ? `Instagram ${instagramHandle}` : p.label}
+                </a>
+              </>
+            ))
+          }
+        </dd>
+        {
+          settings.contactEmail && (
+            <>
+              <dt class="font-semibold tracking-wide opacity-60">{t('artist.factPress')}</dt>
+              <dd class="opacity-90">
+                <a href={`mailto:${settings.contactEmail}`} class="break-all underline underline-offset-4">
+                  {settings.contactEmail}
+                </a>
+              </dd>
+            </>
+          )
+        }
+      </dl>
+    </aside>
   </section>
 </Base>

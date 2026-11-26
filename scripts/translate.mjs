@@ -11,6 +11,15 @@
 //
 // La chiave va messa nelle variabili di BUILD di Cloudflare (non runtime),
 // come Secret di nome DEEPL_API_KEY.
+//
+// MEMORIA DI TRADUZIONE (src/i18n/content-translations.json): Keystatic salva
+// solo l'italiano, quindi senza memoria ogni build ritraduceva tutto da capo
+// (quota DeepL esaurita in pochi giorni → sito straniero in italiano). Ora le
+// traduzioni restano nella memoria, legate al testo italiano esatto: DeepL
+// serve solo per i testi nuovi o cambiati, e il sito legge la memoria da solo
+// (pickLocalized in src/i18n/index.ts). Esegui `npm run translate` in locale
+// (con la chiave) per aggiungere le nuove traduzioni alla memoria e
+// committarla; senza chiave lo script elenca cosa manca.
 
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -56,6 +65,35 @@ async function deepl(text, target) {
   return data.translations?.[0]?.text ?? '';
 }
 
+// ---- Memoria di traduzione
+const MEMORY_PATH = 'src/i18n/content-translations.json';
+const normalizeText = (text) => String(text).replace(/\r\n?/g, '\n').trim();
+let memory = { entries: [] };
+try {
+  memory = JSON.parse(await readFile(MEMORY_PATH, 'utf8'));
+} catch {
+  // memoria assente o illeggibile: si riparte da vuota
+}
+const memoryIndex = new Map(memory.entries.map((e) => [normalizeText(e.source), e]));
+let memoryChanged = false;
+const missing = []; // traduzioni che mancano ancora (riepilogo finale)
+
+function remembered(text, loc) {
+  return memoryIndex.get(normalizeText(text))?.[loc] || '';
+}
+
+function remember(text, loc, translation, where) {
+  const key = normalizeText(text);
+  let entry = memoryIndex.get(key);
+  if (!entry) {
+    entry = { where, source: text };
+    memory.entries.push(entry);
+    memoryIndex.set(key, entry);
+  }
+  entry[loc] = translation;
+  memoryChanged = true;
+}
+
 // Evita di tradurre due volte lo stesso testo nella stessa build.
 const cache = new Map();
 async function translate(text, target) {
@@ -78,7 +116,7 @@ function sourceText(obj) {
 // Riempie le lingue mancanti di un campo localizzato. Non sovrascrive mai una
 // traduzione già presente. `baseText` è un ripiego (es. il titolo base) usato
 // come sorgente quando l'oggetto è vuoto. Ritorna { value, changed }.
-async function localize(value, baseText) {
+async function localize(value, baseText, where) {
   const obj = value && typeof value === 'object' ? value : {};
   let src = sourceText(obj);
   if (!src && baseText && String(baseText).trim()) src = { text: String(baseText), lang: null };
@@ -87,13 +125,31 @@ async function localize(value, baseText) {
   for (const loc of LOCALES) {
     if (src.lang && loc === src.lang) continue; // non tradurre una lingua in sé stessa
     if (obj[loc] && String(obj[loc]).trim()) continue; // già presente
+    const fromMemory = remembered(src.text, loc);
+    if (fromMemory) {
+      // Con sorgente italiana il sito legge la memoria da solo; i campi che
+      // partono da un testo base (es. i titoli) la vogliono invece nel file.
+      if (src.lang !== 'it') {
+        obj[loc] = fromMemory;
+        changed = true;
+      }
+      continue;
+    }
     const target = DEEPL_TARGET[loc];
-    if (!target) continue; // lingua non supportata da DeepL (es. hindi)
+    if (!KEY || !target) {
+      // nessuna chiave, o lingua non supportata da DeepL (es. hindi). I titoli
+      // e i nomi (testo base) non tradotti restano il nome ufficiale: non sono
+      // una mancanza da segnalare.
+      if (src.lang) missing.push(`${where} → ${loc}`);
+      continue;
+    }
     try {
       obj[loc] = await translate(src.text, target);
+      remember(src.text, loc, obj[loc], where);
       changed = true;
     } catch (e) {
       console.warn(`[translate] ${loc} non riuscito: ${e.message}`);
+      missing.push(`${where} → ${loc}`);
     }
   }
   return { value: obj, changed };
@@ -110,7 +166,7 @@ async function processFile(path, specs) {
   let changed = false;
   for (const { field, baseField } of specs) {
     const base = baseField ? data[baseField] : undefined;
-    const res = await localize(data[field], base);
+    const res = await localize(data[field], base, `${path.replace(/^src\/content\//, '')} → ${field}`);
     if (res.changed) {
       data[field] = res.value;
       changed = true;
@@ -137,9 +193,8 @@ async function processDir(dir, specs) {
 async function main() {
   if (!KEY) {
     console.log(
-      '[translate] DEEPL_API_KEY assente: salto la traduzione (il sito userà l’italiano).'
+      '[translate] DEEPL_API_KEY assente: uso solo la memoria di traduzione (dove manca, il sito mostra l’italiano).'
     );
-    return;
   }
   // Opere: il titolo si genera dal titolo base; la descrizione dall'italiano.
   await processDir('src/content/artworks', [
@@ -158,6 +213,15 @@ async function main() {
     { field: 'stories' },
   ]);
   await processFile('src/content/site-shop.json', [{ field: 'printMaterials' }]);
+  if (memoryChanged) {
+    await writeFile(MEMORY_PATH, JSON.stringify(memory, null, 2) + '\n', 'utf8');
+    console.log(`[translate] memoria aggiornata: ${MEMORY_PATH} (da committare)`);
+  }
+  if (missing.length) {
+    console.log(
+      `[translate] ${missing.length} traduzioni mancanti (il sito mostra l’italiano):\n  ${missing.join('\n  ')}`
+    );
+  }
   console.log('[translate] completato.');
 }
 

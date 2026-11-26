@@ -35,6 +35,9 @@ const available = isBaseAvailable(artwork);
 const max = maxQty(artwork);
 const isPrint = artwork.data.kind === 'print';
 const displayTitle = pickLocalized(artwork.data.titles, locale) || artwork.data.title;
+// Testo alternativo delle immagini: titolo + "acquerello astratto di Boleòn"
+// (Google Immagini e le AI capiscono cosa raffigura e chi l'ha dipinto)
+const altFor = (title: string) => `${title} — ${t('seo.artworkAlt', { name: settings.artistName })}`;
 const inquiryOnly = isInquiryOnly(artwork);
 const inquiryOriginalMessage = t('inquiry.defaultMessage', { title: displayTitle });
 const inquiryInfoMessage = t('inquiry.infoMessage', { title: displayTitle });
@@ -127,7 +130,10 @@ const schema = {
   image: artwork.data.images.map((img) => new URL(img.src, site).href),
   ...(description ? { description } : {}),
   creator: artistRef(site),
+  genre: 'Abstract art',
+  artform: 'Painting',
   artMedium: 'Watercolor',
+  artworkSurface: 'Paper',
   ...(artwork.data.dimensions ? { size: artwork.data.dimensions } : {}),
   offers: entries.length
     ? entries.map((e) => ({
@@ -189,7 +195,7 @@ const schema = {
               >
                 <Image
                   src={img}
-                  alt={`${artwork.data.title}${i > 0 ? ` (${i + 1})` : ''}`}
+                  alt={`${altFor(displayTitle)}${i > 0 ? ` (${i + 1})` : ''}`}
                   width={1100}
                   class="w-full"
                   loading={i === 0 ? 'eager' : 'lazy'}
@@ -492,7 +498,7 @@ const schema = {
               <div class="overflow-hidden bg-neutral-100">
                 <Image
                   src={a.data.images[0]}
-                  alt={pickLocalized(a.data.titles, locale) || a.data.title}
+                  alt={altFor(pickLocalized(a.data.titles, locale) || a.data.title)}
                   width={400}
                   class="aspect-4/5 w-full object-cover transition duration-500 group-hover:scale-[1.04]"
                   loading="lazy"

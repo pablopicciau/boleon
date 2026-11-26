@@ -35,7 +35,11 @@ const content: Record<Locale, (c: Ctx) => FaqContent> = {
     items: [
       {
         q: 'Chi è Boleòn?',
-        a: 'Boleòn è un pittore italiano contemporaneo che dipinge ad acquerello, a mano su carta, e sceglie di restare anonimo: preferisce che a parlare siano le opere, non il nome di chi le firma. Crea pezzi unici e ne propone anche stampe fine art.',
+        a: 'Boleòn è un pittore astratto italiano contemporaneo che dipinge ad acquerello, a mano su carta, e sceglie di restare anonimo: preferisce che a parlare siano le opere, non il nome di chi le firma. Crea pezzi unici e ne propone anche stampe fine art.',
+      },
+      {
+        q: "Che tipo di arte fa Boleòn?",
+        a: "Arte astratta ad acquerello. Le opere nascono da forme organiche e fluide, a metà tra natura e sogno: macchie di colore che respirano sulla carta bianca, la grana tipica dell'acquerello, linee sottili che terminano in piccoli punti. La tavolozza va dal blu-viola del mare notturno al bordeaux, all'ocra e al verde oliva.",
       },
       {
         q: 'Che cosa posso acquistare su boleon.it?',
@@ -114,7 +118,11 @@ const content: Record<Locale, (c: Ctx) => FaqContent> = {
     items: [
       {
         q: 'Who is Boleòn?',
-        a: 'Boleòn is a contemporary Italian painter who works in watercolor, by hand on paper, and chooses to remain anonymous, preferring the works to speak rather than the name behind them. Boleòn creates one-of-a-kind pieces and also offers fine art prints of them.',
+        a: 'Boleòn is a contemporary Italian abstract painter who works in watercolor, by hand on paper, and chooses to remain anonymous, preferring the works to speak rather than the name behind them. Boleòn creates one-of-a-kind pieces and also offers fine art prints of them.',
+      },
+      {
+        q: "What kind of art does Boleòn make?",
+        a: "Abstract watercolor painting. The works grow from fluid, organic forms halfway between nature and dream: patches of color breathing on white paper, the granular texture typical of watercolor, thin lines ending in small dots. The palette ranges from the blue-violet of the night sea to bordeaux, ochre and olive green.",
       },
       {
         q: 'What can I buy on boleon.it?',
@@ -193,7 +201,11 @@ const content: Record<Locale, (c: Ctx) => FaqContent> = {
     items: [
       {
         q: '¿Quién es Boleòn?',
-        a: 'Boleòn es un pintor italiano contemporáneo que pinta a la acuarela, a mano sobre papel, y elige permanecer en el anonimato: prefiere que hablen las obras y no el nombre de quien las firma. Crea piezas únicas y también ofrece láminas fine art de ellas.',
+        a: 'Boleòn es un pintor abstracto italiano contemporáneo que pinta a la acuarela, a mano sobre papel, y elige permanecer en el anonimato: prefiere que hablen las obras y no el nombre de quien las firma. Crea piezas únicas y también ofrece láminas fine art de ellas.',
+      },
+      {
+        q: "¿Qué tipo de arte hace Boleòn?",
+        a: "Pintura abstracta a la acuarela. Las obras nacen de formas orgánicas y fluidas, a medio camino entre la naturaleza y el sueño: manchas de color que respiran sobre el papel blanco, la textura granulada típica de la acuarela, líneas finas que terminan en pequeños puntos. La paleta va del azul violeta del mar nocturno al burdeos, el ocre y el verde oliva.",
       },
       {
         q: '¿Qué puedo comprar en boleon.it?',
@@ -272,7 +284,11 @@ const content: Record<Locale, (c: Ctx) => FaqContent> = {
     items: [
       {
         q: 'Qui est Boleòn ?',
-        a: 'Boleòn est un peintre italien contemporain qui peint à l’aquarelle, à la main sur papier, et choisit de rester anonyme : il préfère que ce soient les œuvres qui parlent, et non le nom de celui qui les signe. Il crée des pièces uniques et en propose aussi des tirages d’art.',
+        a: 'Boleòn est un peintre abstrait italien contemporain qui peint à l’aquarelle, à la main sur papier, et choisit de rester anonyme : il préfère que ce soient les œuvres qui parlent, et non le nom de celui qui les signe. Il crée des pièces uniques et en propose aussi des tirages d’art.',
+      },
+      {
+        q: "Quel type d’art fait Boleòn ?",
+        a: "De la peinture abstraite à l’aquarelle. Les œuvres naissent de formes organiques et fluides, entre nature et rêve : des taches de couleur qui respirent sur le papier blanc, la texture granuleuse propre à l’aquarelle, de fines lignes qui se terminent par de petits points. La palette va du bleu violet de la mer nocturne au bordeaux, à l’ocre et au vert olive.",
       },
       {
         q: 'Que puis-je acheter sur boleon.it ?',
@@ -349,7 +365,11 @@ const content: Record<Locale, (c: Ctx) => FaqContent> = {
     items: [
       {
         q: 'Boleòn 是谁？',
-        a: 'Boleòn 是一位意大利当代画家，在纸上手绘水彩，选择保持匿名：他更希望由作品本身说话，而不是签名者的名字。他创作独一无二的原作，也提供这些作品的艺术微喷版画。',
+        a: 'Boleòn 是一位意大利当代抽象画家，在纸上手绘水彩，选择保持匿名：他更希望由作品本身说话，而不是签名者的名字。他创作独一无二的原作，也提供这些作品的艺术微喷版画。',
+      },
+      {
+        q: "Boleòn 创作什么样的艺术？",
+        a: "抽象水彩画。作品源自流动的有机形态，介于自然与梦境之间：在白纸上呼吸的色块、水彩特有的颗粒质感、以小圆点收尾的细线。色调从夜海的蓝紫色延伸到酒红、赭石和橄榄绿。",
       },
       {
         q: '在 boleon.it 上可以买到什么？',
@@ -428,7 +448,11 @@ const content: Record<Locale, (c: Ctx) => FaqContent> = {
     items: [
       {
         q: 'Boleòn कौन है?',
-        a: 'Boleòn एक समकालीन इतालवी चित्रकार हैं जो काग़ज़ पर हाथ से जलरंग चित्र बनाते हैं और गुमनाम रहना पसंद करते हैं: वे चाहते हैं कि बात कलाकृतियाँ करें, उन पर हस्ताक्षर करने वाले का नाम नहीं। वे अनोखी मूल कलाकृतियाँ बनाते हैं और उनके फ़ाइन आर्ट प्रिंट भी उपलब्ध कराते हैं।',
+        a: 'Boleòn एक समकालीन इतालवी अमूर्त चित्रकार हैं जो काग़ज़ पर हाथ से जलरंग चित्र बनाते हैं और गुमनाम रहना पसंद करते हैं: वे चाहते हैं कि बात कलाकृतियाँ करें, उन पर हस्ताक्षर करने वाले का नाम नहीं। वे अनोखी मूल कलाकृतियाँ बनाते हैं और उनके फ़ाइन आर्ट प्रिंट भी उपलब्ध कराते हैं।',
+      },
+      {
+        q: "Boleòn किस तरह की कला बनाते हैं?",
+        a: "अमूर्त जलरंग चित्रकला। कृतियाँ प्रकृति और सपने के बीच की बहती हुई, जैविक आकृतियों से जन्म लेती हैं: सफ़ेद काग़ज़ पर साँस लेते रंगों के धब्बे, जलरंग की ख़ास दानेदार बनावट, और छोटे बिंदुओं पर ख़त्म होती पतली रेखाएँ। रंगों में रात के समुद्र के नीले-बैंगनी से लेकर गहरा लाल, गेरुआ और जैतूनी हरा शामिल हैं।",
       },
       {
         q: 'boleon.it पर मैं क्या ख़रीद सकता हूँ?',
@@ -507,7 +531,11 @@ const content: Record<Locale, (c: Ctx) => FaqContent> = {
     items: [
       {
         q: 'من هو Boleòn؟',
-        a: 'Boleòn رسام إيطالي معاصر يرسم بالألوان المائية يدويًا على الورق، ويختار أن يبقى مجهول الهوية: يفضّل أن تتحدث الأعمال لا اسم من يوقّعها. يبدع قطعًا فريدة ويقدّم أيضًا مطبوعات فنية منها.',
+        a: 'Boleòn رسام تجريدي إيطالي معاصر يرسم بالألوان المائية يدويًا على الورق، ويختار أن يبقى مجهول الهوية: يفضّل أن تتحدث الأعمال لا اسم من يوقّعها. يبدع قطعًا فريدة ويقدّم أيضًا مطبوعات فنية منها.',
+      },
+      {
+        q: "ما نوع الفن الذي يقدّمه Boleòn؟",
+        a: "رسم تجريدي بالألوان المائية. تنشأ الأعمال من أشكال عضوية انسيابية بين الطبيعة والحلم: بقع لونية تتنفس على الورق الأبيض، والملمس الحبيبي المميز للألوان المائية، وخطوط رفيعة تنتهي بنقاط صغيرة. تمتد الألوان من الأزرق البنفسجي لبحر الليل إلى العنابي والمغرة والأخضر الزيتوني.",
       },
       {
         q: 'ماذا يمكنني أن أشتري من boleon.it؟',

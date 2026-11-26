@@ -254,6 +254,12 @@ export default config({
         contactEmail: fields.text({ label: 'Email di contatto' }),
         instagram: fields.url({ label: 'Instagram (URL)' }),
         facebook: fields.url({ label: 'Facebook (URL)' }),
+        otherProfiles: fields.array(fields.url({ label: 'Link del profilo' }), {
+          label: 'Altri profili ufficiali',
+          description:
+            'Pinterest, YouTube, Behance, Saatchi Art, Artmajeur… Incolla il link completo di ogni profilo dove compare Boleòn: il sito li collega all’artista per Google e le AI (dati strutturati, scheda dell’artista, footer).',
+          itemLabel: (props) => props.value || 'Nuovo profilo',
+        }),
       },
     }),
     shop: singleton({

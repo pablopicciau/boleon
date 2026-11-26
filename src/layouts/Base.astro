@@ -1,4 +1,5 @@
 ---
+import { officialProfiles } from '../lib/profiles';
 import HandFont from '../components/HandFont.astro';
 import Wordmark from '../components/Wordmark.astro';
 import '../styles/global.css';
@@ -54,7 +55,10 @@ const pageDescription =
   description ||
   pickLocalized(settings.taglines, locale) ||
   t('seo.artistSummary', { name: settings.artistName });
-const bio = pickLocalized(settings.bios, locale);
+// Bio del footer: quella di Keystatic (Nome e testi → Breve bio) o, se vuota,
+// la frase "chi è" — testo visibile su ogni pagina, utile a Google e alle AI
+const bio =
+  pickLocalized(settings.bios, locale) || t('seo.artistSummary', { name: settings.artistName });
 const year = new Date().getFullYear();
 
 const site = Astro.site ?? new URL('https://boleon.it');
@@ -66,7 +70,9 @@ const alternates = (localized ? locales : []).map((l) => ({
   href: new URL(switchLocalePath(currentPath, locale, l), site),
 }));
 const xDefault = new URL(switchLocalePath(currentPath, locale, defaultLocale), site);
-const ogImageUrl = ogImage ? new URL(ogImage, site) : undefined;
+// Anteprima per i link condivisi: la foto della pagina o, se manca, la
+// copertina generica (public/og/boleon.jpg, da scripts/generate-og-image.mjs)
+const ogImageUrl = new URL(ogImage ?? '/og/boleon.jpg', site);
 
 // Statistiche visite (Umami, senza cookie). L'ID è pubblico (finisce nell'HTML):
 // sta qui come default, ma si può sovrascrivere con la variabile di build
@@ -94,7 +100,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
 
-    <link rel="canonical" href={canonical} />
+    {/* Le pagine noindex (carrello, grazie, 404…) non dichiarano un canonical */}
+    {!noindex && <link rel="canonical" href={canonical} />}
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     {localized && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     {noindex && <meta name="robots" content="noindex" />}
@@ -104,7 +111,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={meta.og} />
     {alternates
       .filter((alt) => alt.locale !== locale)
@@ -351,8 +358,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <div>
           <p class="text-xs font-semibold tracking-widest uppercase opacity-60">{t('footer.follow')}</p>
           <div class="mt-3 flex flex-col gap-1 text-sm">
-            {settings.instagram && <a href={settings.instagram} rel="noopener" target="_blank" class="underline-offset-4 hover:underline">Instagram</a>}
-            {settings.facebook && <a href={settings.facebook} rel="noopener" target="_blank" class="underline-offset-4 hover:underline">Facebook</a>}
+            {officialProfiles().map((p) => <a href={p.url} rel="me noopener" target="_blank" class="underline-offset-4 hover:underline">{p.label}</a>)}
           </div>
         </div>
       </div>

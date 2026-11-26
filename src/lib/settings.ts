@@ -15,6 +15,10 @@ const settings = {
   ...gallery,
   // Il nome può essere lasciato vuoto in Keystatic: c'è un solo artista.
   artistName: identity.artistName || 'Boleòn',
+  // Altri profili ufficiali (Pinterest, YouTube, Saatchi Art…): vedi lib/profiles.ts
+  otherProfiles: ((contacts as { otherProfiles?: (string | null)[] }).otherProfiles ?? []).filter(
+    (url): url is string => Boolean(url)
+  ),
 };
 
 export default settings;
