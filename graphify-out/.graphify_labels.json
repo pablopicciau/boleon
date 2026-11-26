@@ -1,12 +1,1 @@
-{
-  "0": "Catalogo opere, stampe e prezzi",
-  "2": "Impostazioni Keystatic e pagina artista",
-  "4": "Carrello, spedizioni e Stripe",
-  "6": "Identità visiva, icone e graphify",
-  "8": "Marketing, SEO e visibilità AI",
-  "9": "Galleria e collezioni",
-  "10": "Piano spedizioni e concorrenti",
-  "12": "Quadri e collezioni (immagini)",
-  "14": "Configurazione TypeScript",
-  "15": "API: contatti, newsletter, ordini"
-}
+{"0": "Pagina opera e richiesta originale", "1": "Lingue e dizionari (i18n)", "2": "Impostazioni Keystatic e pagina artista", "3": "Traduzione automatica e memoria di traduzione", "4": "Carrello, spedizioni e Stripe", "5": "Note legali e privacy", "6": "Home, icone e immagini di condivisione", "7": "Keystatic CMS e contenuti", "8": "Marketing, SEO e visibilità AI", "9": "Galleria e collezioni", "10": "Piano spedizioni e concorrenti", "11": "Pagine localizzate [lang]", "12": "Quadri e collezioni (immagini)", "13": "Layout, carrello e statistiche", "14": "Configurazione TypeScript", "15": "API: contatti, newsletter, ordini", "16": "Dipendenze e stack tecnico", "17": "Catalogo opere, stampe e prezzi", "18": "llms.txt e file per le AI", "19": "Schede opera e pagine opere", "20": "Build, deploy e sviluppo locale", "21": "Pagine esito ordine (grazie/annullato)", "22": "Generatore del nome disegnato (wordmark)", "23": "Pagine FAQ, note legali e 404", "24": "Pannello privato /gestione", "25": "Pagina contatti"}
