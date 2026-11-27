@@ -91,6 +91,14 @@ L'utente non è uno sviluppatore: rispondere in italiano, con istruzioni semplic
 
 **Profili ufficiali**: campo Keystatic → Contatti e social → "Altri profili ufficiali" (`otherProfiles`, array di URL). `src/lib/profiles.ts` (`officialProfiles()`, nome piattaforma dal dominio) li unisce a Instagram/Facebook e li usa per `sameAs`, scheda artista, footer (`rel="me"`) e llms.txt. Ogni nuovo profilo dell'artista va inserito lì.
 
+## Automazione (attivata 2026-11-27, vedi `docs/piano-marketing.md` §14)
+
+- **Ambiente cloud "boleon"** (`env_012T5nTH6dqD4uSiNM8sZ76g`, personale): setup script `npm ci`; rete limitata a github.com, api.github.com, boleon.it, www.boleon.it + host delle credenziali salvate (api.cloudflare.com, api.umami.is) + registri pacchetti + MCP. Le sessioni su Boleòn vanno aperte in questo ambiente (le chiavi stanno solo lì). Serve un host nuovo → proporre `update_environment` con l'host esatto.
+- **Controllo mensile** = attività programmata `trig_015yeCaqNrsEF7eXXyrPDoR4` ("Boleòn – controllo mensile", il 2 del mese alle 10:17 Europe/Rome, nuova sessione nell'ambiente boleon, notifica push): sito, robot AI (ripristina la strada A se Cloudflare riblocca, solo con token), check-run delle build, Umami, ricerche web, traduzioni mancanti → report `docs/report/AAAA-MM.md`, commit su main. Non ha connettori (Gmail/Calendar/Drive) e non deve inviare/pubblicare/pagare.
+- **Google Calendar** (account pablopicciau@gmail.com, Europe/Rome): 14 eventi "Boleòn · …" creati il 2026-11-27 (Premio Mestre 28/11, lunedì delle settimane 1–8 dal 30/11 al 18/1, routine ricorrente il primo lunedì del mese da febbraio 2027, Arte Fiera 5–7/2, bandi 1/3, Premio Kafka 3/5, Paratissima 7/6).
+- **Robot AI: scelta dell'utente = strada A (tutto aperto)**. Token Cloudflare richiesto con permessi Zone · Bot Management · Edit, Zone · Zone WAF · Edit, Zone · Analytics · Read, Zone · Zone Settings · Read (zona boleon.it). API: `PUT /zones/{id}/bot_management` (campi ai_bots_protection, ai_search, ai_training, ai_user, ai_agents, crawler_protection, is_robots_txt_managed, bot_preference_sync_enabled, cf_robots_variant) + regole WAF `http_request_firewall_custom`. Crawler Hints NON ha API (solo pannello). Umami API: `https://api.umami.is/v1` con `Authorization: Bearer` (iniettato dal proxy).
+- **In attesa dell'utente**: chiavi Cloudflare/Umami (sessione "Boleòn – chiavi e sblocco robot AI"), Gmail con boleon.art@gmail.com (solo bozze, mai invio senza OK), app desktop di Claude con browser (lavori da pannello). **Più avanti**: test AI automatico via API (da febbraio 2027; la chiave Anthropic può stare solo in una variabile d'ambiente, sconsigliato) e Buffer per i social (tra 2–3 settimane, serve materiale del processo).
+
 ## Spedizioni (ATTIVE dal 2026-10-22)
 
 Analisi concorrenti, listini reali e motivazioni in `docs/piano-spedizioni.md`.

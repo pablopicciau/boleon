@@ -25,6 +25,7 @@
 11. [Cosa NON fare](#11-cosa-non-fare)
 12. [Testi pronti da copiare](#12-testi-pronti-da-copiare)
 13. [Fonti](#13-fonti)
+14. [Automazione: strumenti e accessi](#14-automazione-strumenti-e-accessi)
 
 Come si usa: le caselle `[ ]` sono cose da fare; quando una è fatta diventa `[x]`. Le voci con
 **👤 Tu** le fai tu (servono i tuoi account o la tua persona), quelle con **🤖 Claude** le faccio io
@@ -511,6 +512,9 @@ possono finire nei dati di addestramento.
   AI), Training su "Disallow" (niente addestramento). Costo: i modelli futuri impareranno di te solo
   da altre fonti, e Gemini potrebbe usare meno il sito nelle sue risposte.
 
+> ✅ **Scelta dell'utente (27/11/2026): strada A, tutto aperto.** Lo sblocco lo fa Claude con il token
+> Cloudflare (§14); i passaggi qui sotto restano come riserva, se il token non c'è.
+
 **Come fare** (menu come li chiama la guida di Cloudflare):
 - [ ] 1. **dash.cloudflare.com** → scegli il dominio **boleon.it**.
 - [ ] 2. Menu **Security → Settings** → filtra per **Bot traffic** → **AI Crawler and Agent access
@@ -907,5 +911,36 @@ boleon.it
 - Premio Combat Prize: [Art Prizes](https://art-prizes.com/ArtPrize/Premio-Combat-Prize)
 - Paratissima: [regolamento 2025](https://www.paratissima.it/wp-content/uploads/2025/07/Regolamento_NICE-FAIR-Contemporary-Visions_Paratissima-2025.pdf)
 - Arte Fiera Bologna 2027: [e-flux](https://www.e-flux.com/announcements/6787264/applications-open-for-2027-edition)
+
+---
+
+## 14. Automazione: strumenti e accessi
+
+Scelte dell'utente del 27/11/2026 ("procedi con i consigliati"). Le chiavi si inseriscono **solo** nei
+moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
+
+| Strumento | Stato | A cosa serve |
+|---|---|---|
+| **Ambiente di lavoro "boleon"** (Claude) | ✅ Creato | Le sessioni partono già pronte (dipendenze installate); le chiavi restano separate dagli altri progetti. Rete limitata a GitHub, boleon.it e ai servizi con chiave. **Per le prossime sessioni su Boleòn scegli l'ambiente "boleon".** |
+| **Google Calendar** (pablopicciau@gmail.com) | ✅ 14 eventi | Premio Mestre (28/11), un promemoria ogni lunedì per le 8 settimane (§10.1), routine del primo lunedì del mese da febbraio, Arte Fiera, bandi di primavera, Premio Kafka, Paratissima |
+| **Controllo mensile automatico** | ✅ Il 2 di ogni mese alle 10:17 | Sessione automatica: sito, robot delle AI, pubblicazioni, visite, presenza nelle ricerche, traduzioni → report in `docs/report/` + notifica sul telefono |
+| **Token Cloudflare** (solo boleon.it) | ⏳ Da inserire | Sblocco dei robot delle AI (strada A) fatto da Claude e controllato ogni mese |
+| **Chiave Umami** (sola lettura) | ⏳ Da inserire | Visite del mese (anche da ChatGPT, Perplexity, Gemini…) nel report automatico |
+| **Gmail** (boleon.art@gmail.com) | ⏳ Da collegare | Claude prepara le bozze delle email (stampa, spazi, premi); le invii tu |
+| **App desktop di Claude + browser** | ⏳ Da installare | Claude fa i lavori "da pannello" senza API (Bing, Search Console, Crawler Hints, Pinterest, profili d'arte) |
+| Test AI automatico (API) | 🔜 Da febbraio 2027 | Le 12 domande del §9 poste in automatico |
+| Buffer (social) | 🔜 Tra 2–3 settimane | Post programmati su Instagram, Pinterest, YouTube |
+
+**Come completare le voci ⏳**
+- [ ] **Token Cloudflare e chiave Umami**: apri la sessione Claude **"Boleòn – chiavi e sblocco robot AI"**
+      (nell'elenco delle sessioni) e segui le istruzioni: ti spiega come creare il token e apre i moduli sicuri.
+- [ ] **Gmail**: claude.ai → **Impostazioni → Connettori → Gmail → Connetti** → scegli
+      **boleon.art@gmail.com** (non l'indirizzo personale).
+- [ ] **App desktop**: scaricala da **claude.ai/download**, accedi con lo stesso account, poi in
+      **Impostazioni → Claude Code → Remote Control** attiva il collegamento. Scrivi a Claude "app
+      aperta": ti guida a collegare il browser e a fare l'accesso ai siti (una volta sola).
+
+**Regola fissa**: anche con gli accessi, Claude chiede conferma prima di inviare email, pubblicare,
+pagare o cambiare impostazioni importanti.
 
 > Prossima revisione consigliata: **dopo il primo test sulle AI** (settimana 8, fine gennaio 2027).
