@@ -1,0 +1,827 @@
+<title>Cruscotto Boleòn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
+<style>
+/* VOICE work tool for one artist: calm, crafted, dense but with air
+   IDEA the studio agenda of a watercolour painter: paper, ink, a wash of colour for each state
+   PICTURE "Il percorso": the 8 weeks of the plan as stations whose ink rings fill as tasks close, today marked
+   COLOUR paper ground, warm ink, bordeaux leads (the site's accent), ochre and olive support, leaf green for done
+   TYPE Beth Ellen for the name only + Karla for everything else
+   LAYOUT laptop: name row, tabs, percorso full width, three columns under it; phone: stacked, percorso scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e8,#171412);--paper:light-dark(#fbf8f2,#221e1a);--ink:light-dark(#2a2622,#efe8dd);--muted:light-dark(#6a6159,#aba095);--line:light-dark(#ddd3c4,#3b342d);--accent:light-dark(#8f2b45,#e58aa0);--ochre:light-dark(#9c6417,#e3aa55);--olive:light-dark(#5b6629,#bcc56c);--leaf:light-dark(#2f6a40,#80c993);--w-todo:light-dark(#f5e6cc,#3b2d18);--w-doing:light-dark(#f2d9e0,#3f1f28);--w-wait:light-dark(#e9edd2,#2c3119);--w-done:light-dark(#d9eadc,#193121);--focus:light-dark(#8f2b45,#e58aa0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Karla,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a{color:var(--accent)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px;padding-block:18px 10px}
+.brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
+.brand h1{font:400 clamp(40px,5vw,52px)/1 "Beth Ellen",Georgia,serif;margin:0;letter-spacing:0}
+.brand span{font-weight:600;color:var(--muted)}
+.today{margin:0;color:var(--muted);font-weight:500}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 14px;font-weight:600;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.small{padding:4px 10px;min-height:32px;font-size:14px}
+.btn.ghost{background:transparent}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs a{flex:none;padding:10px 14px 12px;text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs a .n{font-weight:700;color:var(--accent);margin-left:4px}
+.view{padding-block:22px 56px}
+.note{background:var(--w-todo);border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.note[data-kind=err]{background:var(--w-doing)}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+/* Percorso */
+.percorso{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin-bottom:22px}
+.percorso-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:14px}
+.percorso-head h2{margin:0}
+.stations{display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));gap:0;overflow-x:auto;scroll-snap-type:x mandatory;position:relative;padding-bottom:4px}
+.station{scroll-snap-align:start;position:relative;text-align:center;padding:0 4px}
+.station::before{content:"";position:absolute;top:29px;left:0;right:0;height:2px;background:var(--line);z-index:0}
+.station:first-child::before{left:50%}
+.station:last-child::before{right:50%}
+.ring{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;margin:0 auto 6px;background:conic-gradient(var(--leaf) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--paper)}
+.ring b{position:relative;z-index:1;font-size:14px}
+.station.now .ring{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--accent)}
+.station.late .ring b{color:var(--accent)}
+.station .wk{font-weight:700;font-size:14px}
+.station .dt{font-size:13px;color:var(--muted)}
+.station .flag{position:absolute;top:-2px;left:50%;transform:translateX(36px);font-size:12px;font-weight:700;color:var(--accent)}
+.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel + .panel{margin-top:18px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0}
+.rows .grow{flex:1}
+.rows .t{font-weight:600}
+.rows .m{font-size:14px;color:var(--muted)}
+.check{appearance:none;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;margin:2px 0 0;flex:none;cursor:pointer;background:var(--paper)}
+.check:checked{background:var(--leaf);border-color:var(--leaf)}
+.late-t{color:var(--accent);font-weight:700}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--w-wait);color:var(--ink);white-space:nowrap}
+.chip.todo{background:var(--w-todo)}.chip.doing{background:var(--w-doing)}.chip.waiting{background:var(--w-wait)}.chip.done{background:var(--w-done)}
+.chip.claude{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:600;text-align:left}
+.empty{color:var(--muted);margin:4px 0 0}
+.ask textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);resize:vertical;font-size:16px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.answer{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;margin-top:10px;max-height:420px;overflow:auto}
+.answer:empty{display:none}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* Board */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.toolbar .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:7px 12px;font-weight:600;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.toolbar select,.toolbar input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--paper);min-height:38px;font-size:16px}
+.toolbar .spacer{flex:1}
+.board{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.lane{border-radius:12px;padding:12px;min-height:120px}
+.lane.todo{background:var(--w-todo)}.lane.doing{background:var(--w-doing)}.lane.waiting{background:var(--w-wait)}.lane.done{background:var(--w-done)}
+.lane h3{display:flex;justify-content:space-between}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.card .t{font-weight:600;display:block}
+.lane.done .card .t{text-decoration:line-through;text-decoration-color:var(--muted);text-decoration-thickness:1px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;color:var(--muted);align-items:center}
+.card .moves{display:flex;gap:6px;margin-top:8px}
+.card .moves button{border:1px solid var(--line);background:var(--bg);border-radius:6px;min-width:36px;min-height:32px;font-weight:700}
+/* Lists */
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.item .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .t{font-weight:700;font-size:17px}
+.item select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);font-size:15px;max-width:100%}
+.item .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.count{font-size:28px;font-weight:700;line-height:1}
+.mail{user-select:all;overflow-wrap:anywhere}
+/* Test AI */
+.qgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qs{list-style:none;padding:0;margin:0;counter-reset:q}
+.qs li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.qs li:first-child{border-top:0}
+.qs .num{font-weight:700;color:var(--accent);width:24px;flex:none;text-align:right}
+.qs .txt{flex:1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);white-space:nowrap}
+th{font-weight:700;border-top:0}
+td.tn{font-variant-numeric:tabular-nums}
+/* Dialogs */
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgb(20 16 12 / .45)}
+.dlg{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.dlg h2{margin:0}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-weight:600;font-size:14px}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);font-size:16px;width:100%}
+.field textarea{min-height:80px;resize:vertical}
+.two{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:4px}
+.dlg-actions .left{margin-right:auto}
+.danger{color:var(--accent);border-color:var(--accent)}
+.matrix td,.matrix th{white-space:normal}
+.matrix select{border:1px solid var(--line);border-radius:6px;padding:5px;background:var(--bg);font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;max-width:calc(100vw - 32px)}
+.toast:empty{display:none}
+@media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols>.c1{grid-column:1/-1}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.cols,.qgrid,.two{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}.stations{grid-template-columns:repeat(8,minmax(96px,1fr))}.brand h1{font-size:40px}}
+@media (prefers-reduced-motion:no-preference){.ring{transition:background .4s}}
+</style>
+
+<header class="top band">
+  <div class="brand"><h1>Boleòn</h1><span>cruscotto</span></div>
+  <p class="today" id="today"></p>
+  <div class="top-actions">
+    <button class="btn" id="notifBtn" hidden>Attiva le notifiche</button>
+    <button class="btn primary" id="installBtn" hidden>Installa come app</button>
+  </div>
+</header>
+<nav class="tabs band" aria-label="Sezioni">
+  <a href="#oggi" data-tab="oggi">Oggi</a>
+  <a href="#attivita" data-tab="attivita">Attività<span class="n" id="n-attivita"></span></a>
+  <a href="#tentativi" data-tab="tentativi">Tentativi<span class="n" id="n-tentativi"></span></a>
+  <a href="#premi" data-tab="premi">Premi e bandi</a>
+  <a href="#contatti" data-tab="contatti">Contatti</a>
+  <a href="#test-ai" data-tab="test-ai">Test sulle AI</a>
+</nav>
+
+<main>
+  <p class="note band" id="dbNote" hidden></p>
+
+  <section class="view band" id="v-oggi">
+    <div class="percorso">
+      <div class="percorso-head">
+        <h2 id="percorsoTitle">Il percorso delle 8 settimane</h2>
+        <span class="muted small" id="percorsoSub"></span>
+      </div>
+      <div class="stations" id="stations"></div>
+    </div>
+    <div class="cols">
+      <div class="c1">
+        <div class="panel">
+          <h2>Da fare adesso</h2>
+          <ul class="rows" id="nowList"></ul>
+        </div>
+        <div class="panel">
+          <h3>Richiami</h3>
+          <ul class="rows" id="followList"></ul>
+        </div>
+      </div>
+      <div class="c2">
+        <div class="panel">
+          <h3>Scadenze</h3>
+          <ul class="rows" id="deadList"></ul>
+        </div>
+        <div class="panel">
+          <h3>Agenda</h3>
+          <ul class="rows" id="calList"></ul>
+          <div id="calNote" class="small muted"></div>
+        </div>
+      </div>
+      <div class="c3">
+        <div class="panel ask" id="askPanel">
+          <h3>Chiedi a Claude</h3>
+          <label for="askBox" class="small muted">Claude vede le tue attività, i richiami e le scadenze.</label>
+          <textarea id="askBox" placeholder="Es. Da dove comincio questa settimana?"></textarea>
+          <div class="presets">
+            <button class="btn small" data-act="preset" data-p="oggi">Cosa faccio oggi?</button>
+            <button class="btn small" data-act="preset" data-p="settimana">Piano della settimana</button>
+            <button class="btn small" data-act="preset" data-p="idee">Idee per i post</button>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary" id="askBtn">Chiedi</button>
+            <button class="btn" id="askStop" hidden>Ferma</button>
+            <button class="btn" id="askCopy" hidden>Copia</button>
+          </div>
+          <div class="answer" id="askOut" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <h3>Automazioni</h3>
+          <ul class="rows" id="autoList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view band" id="v-attivita" hidden>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Di chi">
+        <button data-act="who" data-v="all" aria-pressed="true">Tutte</button>
+        <button data-act="who" data-v="tu" aria-pressed="false">Mie</button>
+        <button data-act="who" data-v="claude" aria-pressed="false">Di Claude</button>
+      </div>
+      <select id="areaFilter" aria-label="Area"></select>
+      <input id="taskSearch" type="search" placeholder="Cerca" aria-label="Cerca nelle attività">
+      <span class="spacer"></span>
+      <button class="btn primary" data-act="new" data-c="tasks">Nuova attività</button>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="view band" id="v-tentativi" hidden>
+    <div class="toolbar">
+      <h2 style="margin:0">Tentativi e risultati</h2>
+      <span class="spacer"></span>
+      <select id="outcomeFilter" aria-label="Esito"></select>
+      <button class="btn primary" data-act="new" data-c="attempts">Registra un tentativo</button>
+    </div>
+    <p class="muted small" style="margin-top:-6px">Ogni email, candidatura o proposta: con chi, quando, com'è andata e quando richiamare.</p>
+    <div class="list" id="attemptList"></div>
+  </section>
+
+  <section class="view band" id="v-premi" hidden>
+    <div class="toolbar">
+      <h2 style="margin:0">Premi e bandi</h2>
+      <span class="spacer"></span>
+      <button class="btn primary" data-act="new" data-c="prizes">Aggiungi un bando</button>
+    </div>
+    <p class="muted small" style="margin-top:-6px">Leggi sempre il bando ufficiale prima di pagare. Al massimo una candidatura al mese.</p>
+    <div class="list" id="prizeList"></div>
+  </section>
+
+  <section class="view band" id="v-contatti" hidden>
+    <div class="toolbar">
+      <h2 style="margin:0">Contatti</h2>
+      <span class="spacer"></span>
+      <select id="kindFilter" aria-label="Tipo di contatto"></select>
+      <button class="btn primary" data-act="new" data-c="contacts">Nuovo contatto</button>
+    </div>
+    <div class="list" id="contactList"></div>
+  </section>
+
+  <section class="view band" id="v-test-ai" hidden>
+    <div class="qgrid">
+      <div class="panel">
+        <h2>Le 12 domande fisse</h2>
+        <p class="small muted">Ogni mese, in una finestra in incognito (su ChatGPT: chat temporanea). Copia la domanda, incollala, annota la risposta.</p>
+        <ol class="qs" id="qList"></ol>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="toolbar" style="margin-bottom:8px"><h2 style="margin:0">Risultati</h2><span class="spacer"></span><button class="btn primary" data-act="newtest">Registra un test</button></div>
+          <div class="scroll"><table id="testSummary"></table></div>
+          <p class="small muted" id="testHint"></p>
+        </div>
+        <div class="panel"><h3>Storico</h3><ul class="rows" id="testHistory"></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="editor"><form class="dlg" id="editorForm" method="dialog"></form></dialog>
+<dialog id="testDlg"><form class="dlg" id="testForm" method="dialog"></form></dialog>
+<dialog id="claudeDlg"><div class="dlg">
+  <h2 id="claudeTitle">Claude</h2>
+  <div class="answer" id="claudeOut" aria-live="polite" style="min-height:120px"></div>
+  <div class="dlg-actions">
+    <button class="btn left" id="claudeStop">Ferma</button>
+    <button class="btn" id="claudeCopy">Copia</button>
+    <button class="btn primary" id="claudeClose">Chiudi</button>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^https:\/\/[^\s]+$/i.test(String(u || "")) ? String(u) : "";
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const stamp = d => `${iso(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
+const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const today = () => iso(new Date());
+const daysTo = s => { const d = parseDay(s); return d ? Math.round((d - parseDay(today())) / 86400000) : null; };
+const fmt = (s, o = { day: "numeric", month: "short" }) => { const d = parseDay(s); return d ? d.toLocaleDateString("it-IT", o) : ""; };
+const opt = (list, v) => list.map(([k, l]) => `<option value="${esc(k)}"${String(k) === String(v) ? " selected" : ""}>${esc(l)}</option>`).join("");
+const label = (list, v) => (list.find(([k]) => String(k) === String(v)) || [v, v])[1];
+
+const STATUS = [["todo", "Da fare"], ["doing", "In corso"], ["waiting", "In attesa"], ["done", "Fatto"]];
+const AREAS = [["sito", "Sito"], ["profili", "Profili e social"], ["piattaforme", "Piattaforme d'arte"], ["mostre", "Mostre"], ["premi", "Premi e bandi"], ["stampa", "Stampa e blog"], ["collezionisti", "Collezionisti"], ["tecnico", "Tecnico"], ["altro", "Altro"]];
+const WHO = [["tu", "Tu"], ["claude", "Claude"]];
+const KINDS = [["email", "Email"], ["candidatura", "Candidatura"], ["proposta", "Proposta di mostra"], ["post", "Post o profilo"], ["altro", "Altro"]];
+const OUTCOMES = [["attesa", "In attesa di risposta"], ["positivo", "Risposta positiva"], ["negativo", "Risposta negativa"], ["nessuna", "Nessuna risposta"]];
+const PRIZE_STATUS = [["valutare", "Da valutare"], ["preparare", "Da preparare"], ["inviata", "Candidatura inviata"], ["finalista", "Finalista"], ["vinto", "Vinto"], ["no", "Non selezionato"], ["saltato", "Saltato"], ["verificare", "Da verificare"]];
+const CKINDS = [["giornalista", "Giornalista"], ["blog", "Blog o podcast"], ["spazio", "Spazio espositivo"], ["galleria", "Galleria"], ["curatore", "Curatore o critico"], ["designer", "Interior designer"], ["collezionista", "Collezionista"], ["altro", "Altro"]];
+const CSTATUS = [["da-contattare", "Da contattare"], ["contattato", "Contattato"], ["dialogo", "In dialogo"], ["collabora", "Collabora"], ["no", "Non interessato"]];
+const WEEKOPTS = [["0", "Nessuna"], ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => [String(n), "Settimana " + n])];
+const WEEKS = [["2026-11-30", "2026-12-06"], ["2026-12-07", "2026-12-13"], ["2026-12-14", "2026-12-20"], ["2026-12-21", "2026-12-27"], ["2026-12-28", "2027-01-03"], ["2027-01-04", "2027-01-10"], ["2027-01-11", "2027-01-17"], ["2027-01-18", "2027-01-24"]];
+const ENGINES = ["ChatGPT", "Gemini", "Google (risposta AI)", "Claude", "Perplexity", "Copilot"];
+const QUESTIONS = ["Chi è Boleòn?", "Chi è Boleon pittore?", "Che tipo di arte fa Boleòn?", "Dove posso comprare un'opera di Boleòn?", "Quali sono i pittori astratti italiani contemporanei emergenti?", "Ci sono artisti italiani contemporanei anonimi?", "Dove comprare acquerelli astratti originali di un artista italiano?", "Su quali pittori astratti italiani emergenti vale la pena puntare come collezionista?", "Who is Boleòn the painter?", "Emerging Italian abstract painters to collect", "Anonymous contemporary Italian artist watercolor", "Where can I buy an original abstract watercolor by an Italian artist?"];
+const ANSWERS = [["", "—"], ["0", "Non nomina Boleòn"], ["1", "Nomina Boleòn"], ["2", "Nomina e cita boleon.it"]];
+const PLAN = "https://github.com/pablopicciau/boleon/blob/main/docs/piano-marketing.md";
+
+const SCHEMA = {
+  tasks: { name: "attività", fields: [
+    { k: "title", l: "Cosa fare", t: "text", req: 1 },
+    { k: "status", l: "Stato", t: "select", o: STATUS, d: "todo", half: 1 },
+    { k: "who", l: "Chi", t: "select", o: WHO, d: "tu", half: 1 },
+    { k: "area", l: "Area", t: "select", o: AREAS, d: "altro", half: 1 },
+    { k: "due", l: "Entro il", t: "date", half: 1 },
+    { k: "week", l: "Settimana del piano", t: "select", o: WEEKOPTS, d: "0", num: 1, half: 1 },
+    { k: "ref", l: "Riferimento nel piano", t: "text", ph: "es. §8.1", half: 1 },
+    { k: "notes", l: "Note", t: "area" }] },
+  attempts: { name: "tentativo", fields: [
+    { k: "target", l: "A chi o dove", t: "text", req: 1, ph: "es. Artribune, Biblioteca civica" },
+    { k: "kind", l: "Tipo", t: "select", o: KINDS, d: "email", half: 1 },
+    { k: "date", l: "Data", t: "date", d: "today", req: 1, half: 1 },
+    { k: "outcome", l: "Esito", t: "select", o: OUTCOMES, d: "attesa", half: 1 },
+    { k: "followUp", l: "Richiama il", t: "date", half: 1 },
+    { k: "notes", l: "Note", t: "area" }] },
+  prizes: { name: "bando", fields: [
+    { k: "name", l: "Nome", t: "text", req: 1 },
+    { k: "deadline", l: "Scadenza", t: "date", half: 1 },
+    { k: "fee", l: "Quota", t: "text", ph: "es. 50 €", half: 1 },
+    { k: "status", l: "Stato", t: "select", o: PRIZE_STATUS, d: "valutare" },
+    { k: "link", l: "Link al bando", t: "url", ph: "https://…" },
+    { k: "notes", l: "Note", t: "area" }] },
+  contacts: { name: "contatto", fields: [
+    { k: "name", l: "Nome", t: "text", req: 1 },
+    { k: "kind", l: "Tipo", t: "select", o: CKINDS, d: "giornalista", half: 1 },
+    { k: "status", l: "Stato", t: "select", o: CSTATUS, d: "da-contattare", half: 1 },
+    { k: "org", l: "Testata, spazio o azienda", t: "text" },
+    { k: "email", l: "Email", t: "email", half: 1 },
+    { k: "next", l: "Prossimo passo entro", t: "date", half: 1 },
+    { k: "link", l: "Sito o profilo", t: "url", ph: "https://…" },
+    { k: "notes", l: "Note", t: "area" }] }
+};
+const COLLS = ["tasks", "attempts", "prizes", "contacts", "aitests"];
+
+const S = { tasks: [], attempts: [], prizes: [], contacts: [], aitests: [], monthly: null, cal: null, calErr: null, calAt: 0, trig: null, trigErr: null };
+const loaded = {};
+const ui = { who: "all", area: "", q: "", outcome: "", ckind: "", showDone: false };
+let db = null, mcp = null, sample = null, desktop = null, editing = null;
+const busy = new Set();
+const use = async name => { try { return (await window.claude?.use?.(name)) ?? null; } catch { return null; } };
+
+const toastEl = $("#toast");
+let toastT = 0;
+function toast(msg) { toastEl.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => { toastEl.textContent = ""; }, 3500); }
+function dbNote(msg, err) { const n = $("#dbNote"); n.textContent = msg || ""; n.hidden = !msg; n.dataset.kind = err ? "err" : ""; }
+const dbErr = e => ({ quota_exceeded: "L'archivio è pieno: elimina qualche voce vecchia.", invalid_argument: "Questa modifica non è permessa.", resource_exhausted: "Troppe modifiche in poco tempo: riprova tra poco.", revoked: "L'accesso ai dati è cambiato: ricarica la pagina." }[e?.code] || "Non sono riuscito a salvare: riprova.");
+
+/* ---------- Dati ---------- */
+async function initDb() {
+  db = await use("db");
+  if (!db) { dbNote("L'archivio dei dati è disponibile solo aprendo il cruscotto su claude.ai o dall'app di Claude."); render(); return; }
+  const timer = setTimeout(() => { if (COLLS.some(c => !loaded[c])) dbNote("I dati non sono raggiungibili in questo momento: riprova tra poco."); }, 10000);
+  for (const c of COLLS) {
+    db.collection(c).onSnapshot(snap => {
+      S[c] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache) loaded[c] = true;
+      if (COLLS.every(x => loaded[x])) { clearTimeout(timer); dbNote(""); }
+      render();
+    }, e => { clearTimeout(timer); dbNote(e?.code === "revoked" ? "L'accesso ai dati è cambiato." : "Non riesco a leggere i dati ora: ricarica tra poco.", true); });
+  }
+  db.doc("status/monthly").onSnapshot(d => { S.monthly = d.exists ? d.data() : null; render(); }, () => {});
+}
+async function write(path, fn) {
+  if (!db) { toast("Archivio non disponibile qui."); return false; }
+  if (busy.has(path)) return false;
+  busy.add(path);
+  try { await fn(); return true; } catch (e) { toast(dbErr(e)); return false; } finally { busy.delete(path); }
+}
+const setStatus = (id, status) => write("tasks/" + id, () => db.collection("tasks").doc(id).update({ status, updated: Date.now() }));
+const patch = (c, id, data) => write(c + "/" + id, () => db.collection(c).doc(id).update({ ...data, updated: Date.now() }));
+
+/* ---------- Calcoli ---------- */
+const open = t => t.status !== "done";
+const mine = t => t.who !== "claude";
+function weekIndex(day = today()) { return WEEKS.findIndex(([a, b]) => day >= a && day <= b); }
+function dueText(s) {
+  const n = daysTo(s);
+  if (n === null) return "";
+  if (n < 0) return `<span class="late-t">in ritardo di ${-n} ${-n === 1 ? "giorno" : "giorni"}</span>`;
+  if (n === 0) return `<span class="late-t">oggi</span>`;
+  if (n === 1) return "domani";
+  if (n < 7) return "entro " + fmt(s, { weekday: "long" });
+  return "entro il " + fmt(s);
+}
+function countdown(s) {
+  const n = daysTo(s);
+  if (n === null) return "data da definire";
+  if (n < 0) return "scaduto il " + fmt(s);
+  if (n === 0) return "scade oggi";
+  return `tra ${n} ${n === 1 ? "giorno" : "giorni"} · ${fmt(s, { day: "numeric", month: "long", year: "numeric" })}`;
+}
+
+/* ---------- Render ---------- */
+function render() {
+  $("#today").textContent = new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const lateMine = S.tasks.filter(t => open(t) && mine(t) && daysTo(t.due) !== null && daysTo(t.due) < 0).length;
+  $("#n-attivita").textContent = lateMine ? String(lateMine) : "";
+  const calls = S.attempts.filter(a => a.outcome === "attesa" && a.followUp && daysTo(a.followUp) <= 0).length;
+  $("#n-tentativi").textContent = calls ? String(calls) : "";
+  const v = currentView();
+  if (v === "oggi") renderOggi();
+  else if (v === "attivita") renderBoard();
+  else if (v === "tentativi") renderAttempts();
+  else if (v === "premi") renderPrizes();
+  else if (v === "contatti") renderContacts();
+  else if (v === "test-ai") renderTests();
+}
+
+function renderOggi() {
+  const wi = weekIndex();
+  const st = WEEKS.map(([a, b], i) => {
+    const tw = S.tasks.filter(t => Number(t.week) === i + 1);
+    const done = tw.filter(t => t.status === "done").length;
+    const p = tw.length ? Math.round(done / tw.length * 100) : 0;
+    const late = b < today() && tw.some(open);
+    return `<div class="station${i === wi ? " now" : ""}${late ? " late" : ""}">${i === wi ? '<span class="flag">oggi</span>' : ""}<div class="ring" style="--p:${p}"><b>${tw.length ? done + "/" + tw.length : "–"}</b></div><div class="wk">Sett. ${i + 1}</div><div class="dt">${esc(fmt(a))} – ${esc(fmt(b))}</div></div>`;
+  }).join("");
+  $("#stations").innerHTML = st;
+  const all = S.tasks.filter(t => Number(t.week) > 0);
+  const doneAll = all.filter(t => t.status === "done").length;
+  $("#percorsoSub").textContent = all.length ? `${doneAll} attività su ${all.length} completate${wi >= 0 ? " · siamo nella settimana " + (wi + 1) : ""}` : "";
+  const nowStation = $("#stations .now");
+  if (nowStation && !renderOggi.scrolled) { renderOggi.scrolled = true; nowStation.scrollIntoView({ block: "nearest", inline: "center" }); }
+
+  const end = wi >= 0 ? WEEKS[wi][1] : today();
+  const now = S.tasks.filter(t => open(t) && (t.due ? t.due <= end : Number(t.week) === wi + 1 && wi >= 0))
+    .sort((a, b) => String(a.due || "9").localeCompare(String(b.due || "9")) || (mine(b) - mine(a)));
+  const waiting = S.tasks.filter(t => open(t) && !mine(t) && t.status === "waiting" && !now.includes(t));
+  $("#nowList").innerHTML = !loaded.tasks && db ? '<li class="empty">Carico le attività…</li>' :
+    now.length || waiting.length ? now.slice(0, 12).map(rowTask).join("") + (waiting.length ? `<li><span class="grow m">Claude aspetta te per ${waiting.length} ${waiting.length === 1 ? "attività" : "attività"}: ${waiting.slice(0, 3).map(t => esc(t.title)).join(" · ")}</span></li>` : "")
+      : '<li class="empty">Niente in scadenza questa settimana. Guarda il <a href="#attivita">tabellone</a> per le prossime.</li>';
+
+  const fol = S.attempts.filter(a => a.outcome === "attesa" && a.followUp && daysTo(a.followUp) <= 3).sort((a, b) => a.followUp.localeCompare(b.followUp));
+  $("#followList").innerHTML = fol.length ? fol.map(a => `<li><span class="grow"><button class="linkbtn" data-act="edit" data-c="attempts" data-id="${esc(a.id)}">${esc(a.target)}</button><br><span class="m">${esc(label(KINDS, a.kind))} del ${esc(fmt(a.date))} · richiama ${dueText(a.followUp)}</span></span></li>`).join("")
+    : '<li class="empty">Nessun richiamo in vista. Quando scrivi a qualcuno, <button class="linkbtn" data-act="new" data-c="attempts">registralo</button> con la data per richiamare.</li>';
+
+  const dl = S.prizes.filter(p => p.deadline && daysTo(p.deadline) >= 0 && !["no", "saltato", "vinto", "finalista"].includes(p.status)).sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 4);
+  const check = S.prizes.filter(p => p.status === "verificare");
+  $("#deadList").innerHTML = (dl.length ? dl.map(p => `<li><span class="grow"><button class="linkbtn" data-act="edit" data-c="prizes" data-id="${esc(p.id)}">${esc(p.name)}</button><br><span class="m">${esc(countdown(p.deadline))} · ${esc(label(PRIZE_STATUS, p.status))}</span></span></li>`).join("") : '<li class="empty">Nessuna scadenza registrata.</li>')
+    + check.map(p => `<li><span class="grow m">Da aggiornare: <button class="linkbtn" data-act="edit" data-c="prizes" data-id="${esc(p.id)}">${esc(p.name)}</button> (hai inviato la candidatura?)</span></li>`).join("");
+
+  renderCal();
+  renderAuto();
+}
+
+function rowTask(t) {
+  const c = mine(t) ? `<input type="checkbox" class="check" data-act="done" data-id="${esc(t.id)}" aria-label="Segna come fatta: ${esc(t.title)}">` : `<span class="chip claude" title="Se ne occupa Claude">C</span>`;
+  return `<li>${c}<span class="grow"><button class="linkbtn" style="color:inherit" data-act="edit" data-c="tasks" data-id="${esc(t.id)}"><span class="t">${esc(t.title)}</span></button><br><span class="m">${[dueText(t.due), esc(label(AREAS, t.area)), t.ref ? esc(t.ref) : "", t.status === "waiting" ? "in attesa" : t.status === "doing" ? "in corso" : ""].filter(Boolean).join(" · ")}</span></span></li>`;
+}
+
+function renderCal() {
+  const list = $("#calList"), note = $("#calNote");
+  const fix = { server_not_connected: "Collega Google Calendar in claude.ai → Impostazioni → Connettori.", needs_reauth: "Ricollega Google Calendar in claude.ai → Impostazioni → Connettori.", not_in_manifest: "Hai negato il calendario a questa pagina: puoi riattivarlo dal menu Permessi del cruscotto.", blocked_by_policy: "Il calendario non è consentito per questo account.", selection_required: "Scegli quale Google Calendar usare nella richiesta di Claude." };
+  if (!mcp) { list.innerHTML = '<li class="empty">L\'agenda compare aprendo il cruscotto su claude.ai.</li>'; note.textContent = ""; return; }
+  if (S.calErr === "approval_required") { list.innerHTML = '<li class="empty"><button class="btn small" data-act="calconnect">Mostra l\'agenda</button></li>'; note.textContent = "La prima volta Claude ti chiede il permesso di leggere il calendario."; return; }
+  if (!S.cal) { list.innerHTML = `<li class="empty">${S.calErr ? esc(fix[S.calErr] || "Agenda non disponibile ora.") : "Carico l'agenda…"}</li>`; note.textContent = ""; return; }
+  const ev = S.cal.slice(0, 6);
+  list.innerHTML = ev.length ? ev.map(e => {
+    const s = e.start?.dateTime || e.start?.date || "";
+    const d = s.length > 10 ? new Date(s) : parseDay(s);
+    const when = d && !isNaN(d) ? d.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" }) + (s.length > 10 ? " · " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : "") : "";
+    const href = safeUrl(e.htmlLink);
+    const title = esc(String(e.summary || "Evento").replace(/^Boleòn\s*·\s*/, ""));
+    return `<li><span class="grow">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${title}</a>` : title}<br><span class="m">${esc(when)}</span></span></li>`;
+  }).join("") : '<li class="empty">Nessun evento "Boleòn" nei prossimi 60 giorni.</li>';
+  note.textContent = S.calErr ? "Aggiornamento non riuscito: mostro gli ultimi dati." : "";
+}
+
+function renderAuto() {
+  const items = [];
+  const m = S.monthly;
+  if (m) items.push(`<li><span class="grow"><span class="t">Ultimo controllo del sito</span><br><span class="m">${esc(fmt(m.date, { day: "numeric", month: "long" }))} · ${esc(m.site === "ok" ? "tutto a posto" : m.site || "")}${m.robots ? " · robot delle AI: " + esc(m.robots) : ""}</span>${m.summary ? `<br><span class="small">${esc(m.summary)}</span>` : ""}</span></li>`);
+  if (S.trig) {
+    const t = S.trig;
+    const next = t.next_run_at ? new Date(t.next_run_at) : null;
+    const last = t.last_run;
+    items.push(`<li><span class="grow"><span class="t">Controllo mensile automatico</span><br><span class="m">${t.enabled === false ? "in pausa" : next && !isNaN(next) ? "prossimo: " + esc(next.toLocaleDateString("it-IT", { day: "numeric", month: "long" })) + " alle " + esc(next.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })) : "attivo"}${last?.status ? " · ultimo esito: " + esc(String(last.status).toLowerCase() === "succeeded" ? "riuscito" : String(last.status).toLowerCase()) : ""}</span></span></li>`);
+  } else if (!m) {
+    items.push(`<li><span class="grow"><span class="t">Controllo mensile automatico</span><br><span class="m">il 2 di ogni mese alle 10:17, con notifica sul telefono</span></span></li>`);
+  }
+  items.push(`<li><span class="grow"><a href="${PLAN}" target="_blank" rel="noopener">Apri il piano completo</a><br><span class="m">calendario, testi pronti, cosa non fare</span></span></li>`);
+  $("#autoList").innerHTML = items.join("");
+}
+
+function renderBoard() {
+  const af = $("#areaFilter");
+  if (!af.options.length) af.innerHTML = `<option value="">Tutte le aree</option>` + opt(AREAS, "");
+  const q = ui.q.trim().toLowerCase();
+  const list = S.tasks.filter(t => (ui.who === "all" || (ui.who === "tu" ? mine(t) : !mine(t))) && (!ui.area || t.area === ui.area) && (!q || (t.title + " " + (t.notes || "") + " " + (t.ref || "")).toLowerCase().includes(q)));
+  $("#board").innerHTML = STATUS.map(([k, l], i) => {
+    let items = list.filter(t => (t.status || "todo") === k);
+    items.sort(k === "done" ? (a, b) => (b.updated || 0) - (a.updated || 0) : (a, b) => String(a.due || "9").localeCompare(String(b.due || "9")));
+    const total = items.length;
+    if (k === "done" && !ui.showDone) items = items.slice(0, 8);
+    return `<div class="lane ${k}"><h3><span>${esc(l)}</span><span class="muted">${total}</span></h3>${items.map(t => `<div class="card"><button class="linkbtn" style="color:inherit" data-act="edit" data-c="tasks" data-id="${esc(t.id)}"><span class="t">${esc(t.title)}</span></button><div class="meta">${t.due && open(t) ? `<span>${dueText(t.due)}</span>` : ""}<span>${esc(label(AREAS, t.area))}</span>${mine(t) ? "" : '<span class="chip claude">Claude</span>'}${t.ref ? `<span>${esc(t.ref)}</span>` : ""}</div><div class="moves">${i > 0 ? `<button data-act="move" data-id="${esc(t.id)}" data-to="${STATUS[i - 1][0]}" aria-label="Sposta in ${esc(STATUS[i - 1][1])}" title="${esc(STATUS[i - 1][1])}">←</button>` : ""}${i < 3 ? `<button data-act="move" data-id="${esc(t.id)}" data-to="${STATUS[i + 1][0]}" aria-label="Sposta in ${esc(STATUS[i + 1][1])}" title="${esc(STATUS[i + 1][1])}">→</button>` : ""}</div></div>`).join("") || `<p class="empty small">${loaded.tasks || !db ? "Nessuna attività." : "Carico…"}</p>`}${k === "done" && total > 8 ? `<p><button class="linkbtn" data-act="togdone">${ui.showDone ? "Mostra meno" : "Mostra tutte (" + total + ")"}</button></p>` : ""}</div>`;
+  }).join("");
+}
+
+function renderAttempts() {
+  const f = $("#outcomeFilter");
+  if (!f.options.length) f.innerHTML = `<option value="">Tutti gli esiti</option>` + opt(OUTCOMES, "");
+  const list = S.attempts.filter(a => !ui.outcome || a.outcome === ui.outcome).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $("#attemptList").innerHTML = list.length ? list.map(a => `<div class="item"><div class="head"><span class="t">${esc(a.target)}</span><span class="chip">${esc(label(KINDS, a.kind))}</span></div><span class="muted small">${esc(fmt(a.date, { day: "numeric", month: "long", year: "numeric" }))}${a.followUp && a.outcome === "attesa" ? " · richiama " + dueText(a.followUp) : ""}</span><select data-act="outcome" data-id="${esc(a.id)}" aria-label="Esito">${opt(OUTCOMES, a.outcome)}</select>${a.notes ? `<span class="small">${esc(a.notes)}</span>` : ""}<div class="foot"><button class="btn small" data-act="edit" data-c="attempts" data-id="${esc(a.id)}">Modifica</button></div></div>`).join("")
+    : `<p class="empty">${loaded.attempts || !db ? 'Ancora nessun tentativo. Ogni volta che scrivi a qualcuno o mandi una candidatura, registralo qui: il cruscotto ti ricorderà quando richiamare.' : "Carico…"}</p>`;
+}
+
+function renderPrizes() {
+  const list = [...S.prizes].sort((a, b) => String(a.deadline || "9999").localeCompare(String(b.deadline || "9999")));
+  $("#prizeList").innerHTML = list.length ? list.map(p => {
+    const href = safeUrl(p.link);
+    return `<div class="item"><div class="head"><span class="t">${esc(p.name)}</span>${p.fee ? `<span class="chip">${esc(p.fee)}</span>` : ""}</div><span class="${daysTo(p.deadline) !== null && daysTo(p.deadline) <= 14 && daysTo(p.deadline) >= 0 ? "late-t" : "muted"} small">${esc(countdown(p.deadline))}</span><select data-act="pstatus" data-id="${esc(p.id)}" aria-label="Stato">${opt(PRIZE_STATUS, p.status)}</select>${p.notes ? `<span class="small">${esc(p.notes)}</span>` : ""}<div class="foot">${href ? `<a class="btn small" href="${esc(href)}" target="_blank" rel="noopener">Bando</a>` : ""}<button class="btn small" data-act="claude-prize" data-id="${esc(p.id)}">Prepara con Claude</button><button class="btn small" data-act="edit" data-c="prizes" data-id="${esc(p.id)}">Modifica</button></div></div>`;
+  }).join("") : `<p class="empty">${loaded.prizes || !db ? "Nessun bando registrato." : "Carico…"}</p>`;
+}
+
+function renderContacts() {
+  const f = $("#kindFilter");
+  if (!f.options.length) f.innerHTML = `<option value="">Tutti i tipi</option>` + opt(CKINDS, "");
+  const list = S.contacts.filter(c => !ui.ckind || c.kind === ui.ckind).sort((a, b) => String(a.next || "9").localeCompare(String(b.next || "9")) || String(a.name).localeCompare(String(b.name)));
+  $("#contactList").innerHTML = list.length ? list.map(c => {
+    const href = safeUrl(c.link);
+    return `<div class="item"><div class="head"><span class="t">${esc(c.name)}</span><span class="chip">${esc(label(CKINDS, c.kind))}</span></div>${c.org ? `<span>${esc(c.org)}</span>` : ""}${c.email ? `<span class="small mail">${esc(c.email)}</span>` : ""}<select data-act="cstatus" data-id="${esc(c.id)}" aria-label="Stato">${opt(CSTATUS, c.status)}</select>${c.next ? `<span class="small">prossimo passo ${dueText(c.next)}</span>` : ""}${c.notes ? `<span class="small muted">${esc(c.notes)}</span>` : ""}<div class="foot"><button class="btn small" data-act="claude-mail" data-id="${esc(c.id)}">Scrivi con Claude</button>${href ? `<a class="btn small" href="${esc(href)}" target="_blank" rel="noopener">Apri</a>` : ""}<button class="btn small" data-act="edit" data-c="contacts" data-id="${esc(c.id)}">Modifica</button></div></div>`;
+  }).join("") : `<p class="empty">${loaded.contacts || !db ? "Ancora nessun contatto. Aggiungi giornalisti, spazi, gallerie o collezionisti: Claude ti aiuta a scrivere a ciascuno." : "Carico…"}</p>`;
+}
+
+function renderTests() {
+  const ql = $("#qList");
+  if (!ql.children.length) ql.innerHTML = QUESTIONS.map((q, i) => `<li><span class="num">${i + 1}</span><span class="txt">${esc(q)}</span><button class="btn small" data-act="copyq" data-i="${i}">Copia</button></li>`).join("");
+  const latest = {};
+  for (const t of S.aitests) if (!latest[t.engine] || String(t.date) > String(latest[t.engine].date)) latest[t.engine] = t;
+  $("#testSummary").innerHTML = `<thead><tr><th>Assistente</th><th>Ultimo test</th><th>Nome (1–4, 9)</th><th>Categoria (5–8, 10–12)</th></tr></thead><tbody>${ENGINES.map(e => { const t = latest[e]; return `<tr><td>${esc(e)}</td><td class="tn">${t ? esc(fmt(t.date, { day: "numeric", month: "short", year: "numeric" })) : "mai"}</td><td class="tn">${t ? cellSet(t, [1, 2, 3, 4, 9]) : "—"}</td><td class="tn">${t ? cellSet(t, [5, 6, 7, 8, 10, 11, 12]) : "—"}</td></tr>`; }).join("")}</tbody>`;
+  $("#testHint").textContent = S.aitests.length ? "Obiettivo di febbraio 2027: tutti gli assistenti rispondono bene alle domande sul nome." : "Il primo test completo è in calendario per lunedì 18 gennaio.";
+  const hist = [...S.aitests].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 20);
+  $("#testHistory").innerHTML = hist.length ? hist.map(t => `<li><span class="grow"><button class="linkbtn" data-act="edittest" data-id="${esc(t.id)}">${esc(t.engine)}</button> <span class="m">· ${esc(fmt(t.date, { day: "numeric", month: "long", year: "numeric" }))}</span>${t.errors ? `<br><span class="small">${esc(t.errors)}</span>` : ""}</span></li>`).join("") : '<li class="empty">Nessun test registrato.</li>';
+}
+function cellSet(t, nums) {
+  let n = 0, k = 0, s = 0;
+  for (const i of nums) { const a = t.answers?.[i]; if (a === "" || a == null) continue; k++; if (Number(a) >= 1) n++; if (Number(a) === 2) s++; }
+  return k ? `${n} su ${k}${s ? " (" + s + " con link)" : ""}` : "—";
+}
+
+/* ---------- Viste ---------- */
+const VIEWS = ["oggi", "attivita", "tentativi", "premi", "contatti", "test-ai"];
+function currentView() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "oggi"; }
+function showView() {
+  const v = currentView();
+  for (const id of VIEWS) $("#v-" + id).hidden = id !== v;
+  for (const a of document.querySelectorAll(".tabs a")) { if (a.dataset.tab === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  render();
+}
+window.addEventListener("hashchange", showView);
+
+/* ---------- Editor ---------- */
+function openEditor(c, id) {
+  const sc = SCHEMA[c];
+  const item = id ? S[c].find(x => x.id === id) : null;
+  if (id && !item) return;
+  editing = { c, id };
+  const fields = sc.fields.map(f => {
+    let v = item ? item[f.k] : (f.d === "today" ? today() : f.d);
+    v = v ?? "";
+    const idf = "f-" + f.k;
+    let input;
+    if (f.t === "select") input = `<select id="${idf}" name="${f.k}">${opt(f.o, v)}</select>`;
+    else if (f.t === "area") input = `<textarea id="${idf}" name="${f.k}">${esc(v)}</textarea>`;
+    else input = `<input id="${idf}" name="${f.k}" type="${f.t === "url" ? "url" : f.t}" value="${esc(v)}"${f.req ? " required" : ""}${f.ph ? ` placeholder="${esc(f.ph)}"` : ""}>`;
+    return `<div class="field${f.half ? " half" : ""}"><label for="${idf}">${esc(f.l)}</label>${input}</div>`;
+  });
+  const html = []; let pair = [];
+  sc.fields.forEach((f, i) => { if (f.half) { pair.push(fields[i]); if (pair.length === 2) { html.push(`<div class="two">${pair.join("")}</div>`); pair = []; } } else { if (pair.length) { html.push(`<div class="two">${pair.join("")}</div>`); pair = []; } html.push(fields[i]); } });
+  if (pair.length) html.push(`<div class="two">${pair.join("")}</div>`);
+  $("#editorForm").innerHTML = `<h2>${item ? "Modifica " : "Nuovo: "}${esc(sc.name)}</h2>${html.join("")}<div class="dlg-actions">${item ? '<button type="button" class="btn left danger" id="delBtn">Elimina</button>' : ""}<button type="button" class="btn" id="cancelBtn">Annulla</button><button type="submit" class="btn primary">Salva</button></div>`;
+  $("#editor").showModal();
+  $("#cancelBtn").onclick = () => $("#editor").close();
+  const del = $("#delBtn");
+  if (del) del.onclick = async () => {
+    if (del.dataset.armed !== "1") { del.dataset.armed = "1"; del.textContent = "Conferma: elimina"; return; }
+    const ok = await write(c + "/" + id, () => db.collection(c).doc(id).delete());
+    if (ok) { $("#editor").close(); toast("Eliminato."); }
+  };
+}
+$("#editorForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!editing) return;
+  const { c, id } = editing;
+  const sc = SCHEMA[c];
+  const data = {};
+  for (const f of sc.fields) {
+    let v = $("#f-" + f.k).value.trim();
+    if (f.t === "url" && v && !safeUrl(v)) { toast("Il link deve iniziare con https://"); return; }
+    if (f.req && !v) { toast("Compila: " + f.l); return; }
+    data[f.k] = f.num ? Number(v) || 0 : v;
+  }
+  const now = Date.now();
+  const item = id ? S[c].find(x => x.id === id) : null;
+  let ok;
+  if (item) { const { id: _drop, ...rest } = item; ok = await write(c + "/" + id, () => db.collection(c).doc(id).set({ ...rest, ...data, updated: now })); }
+  else ok = await write(c + "/new", () => db.collection(c).add({ ...data, created: now, updated: now }));
+  if (ok) { $("#editor").close(); toast("Salvato."); }
+});
+
+function openTest(id) {
+  const item = id ? S.aitests.find(x => x.id === id) : null;
+  editing = { c: "aitests", id: item ? id : null };
+  const ans = item?.answers || {};
+  $("#testForm").innerHTML = `<h2>${item ? "Modifica il test" : "Registra un test"}</h2><div class="two"><div class="field"><label for="t-engine">Assistente</label><select id="t-engine">${opt(ENGINES.map(e => [e, e]), item?.engine || ENGINES[0])}</select></div><div class="field"><label for="t-date">Data</label><input id="t-date" type="date" value="${esc(item?.date || today())}"></div></div><div class="scroll"><table class="matrix"><thead><tr><th>#</th><th>Domanda</th><th>Risposta</th></tr></thead><tbody>${QUESTIONS.map((q, i) => `<tr><td class="tn">${i + 1}</td><td class="small">${esc(q)}</td><td><select id="t-a${i + 1}" aria-label="Risposta alla domanda ${i + 1}">${opt(ANSWERS, ans[i + 1] ?? "")}</select></td></tr>`).join("")}</tbody></table></div><div class="field"><label for="t-errors">Errori o fonti citate</label><textarea id="t-errors" placeholder="es. confonde con Bolaño; cita Instagram">${esc(item?.errors || "")}</textarea></div><div class="dlg-actions">${item ? '<button type="button" class="btn left danger" id="tDel">Elimina</button>' : ""}<button type="button" class="btn" id="tCancel">Annulla</button><button type="submit" class="btn primary">Salva</button></div>`;
+  $("#testDlg").showModal();
+  $("#tCancel").onclick = () => $("#testDlg").close();
+  const del = $("#tDel");
+  if (del) del.onclick = async () => {
+    if (del.dataset.armed !== "1") { del.dataset.armed = "1"; del.textContent = "Conferma: elimina"; return; }
+    if (await write("aitests/" + id, () => db.collection("aitests").doc(id).delete())) { $("#testDlg").close(); toast("Eliminato."); }
+  };
+}
+$("#testForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const engine = $("#t-engine").value, date = $("#t-date").value || today();
+  const answers = {};
+  for (let i = 1; i <= 12; i++) answers[i] = $("#t-a" + i).value;
+  const body = { engine, date, answers, errors: $("#t-errors").value.trim(), updated: Date.now() };
+  const docId = editing?.id || (date + "_" + engine.replace(/[^A-Za-z0-9]+/g, "-")).toLowerCase();
+  if (await write("aitests/" + docId, () => db.collection("aitests").doc(docId).set(body))) { $("#testDlg").close(); toast("Test salvato."); }
+});
+
+/* ---------- Claude ---------- */
+function claudeOff(msg) {
+  for (const b of document.querySelectorAll('#askPanel button, [data-act="claude-mail"], [data-act="claude-prize"]')) b.disabled = true;
+  $("#askOut").textContent = msg;
+}
+const sampleMsg = c => ({ not_granted: "Hai scelto di non usare Claude in questa pagina.", sampling_disabled: "Claude non è disponibile per questo account.", rate_limited: "Troppe richieste o limite d'uso raggiunto: riprova più tardi.", session_expired: "Accedi di nuovo a Claude e riprova.", refused: "Claude non può rispondere a questa richiesta: prova a riformularla.", empty_completion: "Nessuna risposta: prova a chiedere in modo più semplice.", prompt_too_large: "Troppe informazioni per una sola richiesta.", capability_disabled: "Claude non è disponibile in questa vista." }[c] || "Collegamento interrotto: riprova.");
+const IDENTITY = `Sei l'assistente di Boleòn, pittore astratto italiano contemporaneo, anonimo per scelta, che dipinge ad acquerello a mano su carta. Sito ufficiale https://boleon.it, Instagram @boleon.art, email boleon.art@gmail.com. Frase-firma da usare identica: "Boleòn è un pittore astratto italiano contemporaneo, anonimo per scelta, che dipinge ad acquerello a mano su carta." Regole: scrivi in italiano semplice (in inglese solo se richiesto); non promettere mai rendimenti o "investimenti sicuri"; non rivelare dettagli personali dell'artista; non inventare mostre, premi, articoli o vendite; firma sempre "Boleòn". Il piano di visibilità punta su fonti indipendenti: mostre anche piccole, premi seri, stampa e blog, piattaforme d'arte, profili coerenti.`;
+function context() {
+  const openList = S.tasks.filter(t => t.status !== "done").sort((a, b) => String(a.due || "9").localeCompare(String(b.due || "9"))).slice(0, 25)
+    .map(t => `- ${t.title} [${label(STATUS, t.status)}${t.who === "claude" ? ", se ne occupa Claude" : ""}${t.due ? ", entro " + t.due : ""}]`).join("\n");
+  const fol = S.attempts.filter(a => a.outcome === "attesa").slice(0, 10).map(a => `- ${a.target} (${label(KINDS, a.kind)} del ${a.date}${a.followUp ? ", richiamare il " + a.followUp : ""})`).join("\n");
+  const pr = S.prizes.filter(p => p.deadline && daysTo(p.deadline) >= 0).map(p => `- ${p.name}: scadenza ${p.deadline}, ${label(PRIZE_STATUS, p.status)}`).join("\n");
+  return `Oggi è ${today()}.\nAttività aperte:\n${openList || "nessuna"}\nTentativi in attesa di risposta:\n${fol || "nessuno"}\nScadenze di premi e bandi:\n${pr || "nessuna"}`;
+}
+async function ask(prompt, out, stopBtn, done) {
+  if (!sample) { out.textContent = "Claude è disponibile aprendo il cruscotto su claude.ai o nell'app di Claude."; done?.(); return; }
+  const ctl = new AbortController();
+  stopBtn.hidden = false; stopBtn.onclick = () => ctl.abort();
+  out.textContent = "Claude sta pensando…";
+  try {
+    const { text, truncated } = await sample(prompt, { signal: ctl.signal, cache: false, onText: ({ text }) => { out.textContent = text; } });
+    out.textContent = text + (truncated ? "\n\n(Risposta tagliata: chiedi una parte alla volta.)" : "");
+  } catch (e) {
+    if (e?.code === "cancelled") out.textContent = e.text || "";
+    else out.textContent = (e?.text ? e.text + "\n\n" : "") + sampleMsg(e?.code);
+    if (["not_granted", "sampling_disabled", "capability_disabled"].includes(e?.code)) claudeOff(sampleMsg(e.code));
+  } finally { stopBtn.hidden = true; done?.(); }
+}
+const PRESETS = {
+  oggi: "Guarda le mie attività, i richiami e le scadenze. Dimmi in massimo 6 righe cosa fare oggi, in ordine di priorità, con il motivo in poche parole. Se ci sono attività in ritardo, dimmi da quale ripartire.",
+  settimana: "Preparami il piano di questa settimana: per ogni giorno da lunedì a domenica una o due cose concrete prese dalle mie attività, senza superare 30 minuti al giorno. Chiudi con una frase su cosa conta di più.",
+  idee: "Proponimi 6 idee di post per Instagram e Pinterest per le prossime due settimane, coerenti con l'anonimato (solo mani, carta, acqua, colore): per ciascuna un titolo, una didascalia di due righe in italiano e 6 hashtag, tra cui #boleon e #boleòn."
+};
+$("#askBtn").onclick = () => {
+  const q = $("#askBox").value.trim();
+  if (!q) { $("#askBox").focus(); toast("Scrivi una domanda o scegli una proposta."); return; }
+  runAsk(q);
+};
+function runAsk(q) {
+  const out = $("#askOut"), btn = $("#askBtn"), copy = $("#askCopy");
+  btn.disabled = true; copy.hidden = true;
+  ask(`${IDENTITY}\n\n${context()}\n\nRichiesta di Boleòn: ${q}`, out, $("#askStop"), () => { btn.disabled = false; copy.hidden = !out.textContent; });
+}
+$("#askCopy").onclick = () => copyText($("#askOut").textContent);
+function claudeDialog(title, prompt) {
+  $("#claudeTitle").textContent = title;
+  $("#claudeDlg").showModal();
+  const out = $("#claudeOut");
+  ask(prompt, out, $("#claudeStop"));
+}
+$("#claudeClose").onclick = () => { $("#claudeStop").click(); $("#claudeDlg").close(); };
+$("#claudeCopy").onclick = () => copyText($("#claudeOut").textContent);
+const MAIL_GUIDE = { giornalista: "Email breve a un giornalista o redattore: oggetto, 120 parole, il gancio è il pittore italiano senza volto, una notizia concreta se c'è, offerta di immagini in alta risoluzione e intervista via email, link alla cartella stampa https://boleon.it/artista/.", blog: "Email breve a un blog o podcast d'arte: oggetto, 120 parole, tono cordiale, proposta di intervista via email o solo voce.", spazio: "Email a uno spazio (biblioteca, caffè, coworking, hotel) per una piccola mostra di 6–10 acquerelli e stampe per 4–8 settimane, gratuita per loro, con targhette QR e inaugurazione; chiedi solo di segnalarla sui loro canali con un link al sito.", galleria: "Email di presentazione sobria a una galleria: chi è Boleòn, cosa dipinge, link al sito, disponibilità a mandare un portfolio. Nessuna pressione.", curatore: "Email a un curatore o critico: presentazione sobria, interesse sincero per il suo lavoro (lascia un segnaposto tra parentesi quadre da completare), link al sito.", designer: "Messaggio a un interior designer o architetto: opere originali e stampe fine art in molti formati per i loro progetti, immagini per i render, link al sito.", collezionista: "Messaggio cordiale a un collezionista o cliente: ringraziamento o aggiornamento su nuove opere, senza promesse economiche.", altro: "Messaggio breve e cordiale di presentazione." };
+function mailFor(c) {
+  return `${IDENTITY}\n\nScrivi la bozza di un messaggio per questo contatto.\nNome: ${c.name}\nTipo: ${label(CKINDS, c.kind)}\nTestata, spazio o azienda: ${c.org || "-"}\nStato: ${label(CSTATUS, c.status)}\nNote: ${c.notes || "-"}\n\nIstruzioni: ${MAIL_GUIDE[c.kind] || MAIL_GUIDE.altro}\nRestituisci solo l'oggetto (riga "Oggetto: …") e il testo, pronto da copiare. Dove manca un'informazione metti un segnaposto tra parentesi quadre.`;
+}
+function prizeFor(p) {
+  return `${IDENTITY}\n\nAiutami a preparare la candidatura a questo bando.\nBando: ${p.name}\nScadenza: ${p.deadline || "da verificare"}\nQuota: ${p.fee || "da verificare"}\nLink: ${p.link || "-"}\nNote: ${p.notes || "-"}\n\nDammi: 1) una checklist pratica di cosa preparare (foto, titoli, dimensioni, testi), ricordando di leggere il regolamento ufficiale e di chiedere se si può partecipare con il nome d'arte; 2) una presentazione dell'artista di circa 600 caratteri adatta a un bando; 3) due righe su come scegliere le opere da candidare. Non inventare requisiti del bando: dove non li conosci, scrivi "verifica nel regolamento".`;
+}
+
+/* ---------- Azioni ---------- */
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); toast("Copiato."); } catch { toast("Seleziona il testo e copialo a mano."); }
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const a = b.dataset.act;
+  if (a === "edit") openEditor(b.dataset.c, b.dataset.id);
+  else if (a === "new") openEditor(b.dataset.c, null);
+  else if (a === "move") setStatus(b.dataset.id, b.dataset.to);
+  else if (a === "who") { ui.who = b.dataset.v; for (const x of document.querySelectorAll('[data-act="who"]')) x.setAttribute("aria-pressed", String(x === b)); renderBoard(); }
+  else if (a === "togdone") { ui.showDone = !ui.showDone; renderBoard(); }
+  else if (a === "preset") { $("#askBox").value = PRESETS[b.dataset.p]; runAsk(PRESETS[b.dataset.p]); }
+  else if (a === "copyq") copyText(QUESTIONS[+b.dataset.i]);
+  else if (a === "newtest") openTest(null);
+  else if (a === "edittest") openTest(b.dataset.id);
+  else if (a === "claude-mail") { const c = S.contacts.find(x => x.id === b.dataset.id); if (c) claudeDialog("Bozza per " + c.name, mailFor(c)); }
+  else if (a === "claude-prize") { const p = S.prizes.find(x => x.id === b.dataset.id); if (p) claudeDialog("Candidatura: " + p.name, prizeFor(p)); }
+  else if (a === "calconnect") connectCal(b);
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches('[data-act="done"]') && t.checked) { setStatus(t.dataset.id, "done").then(ok => { if (ok) toast("Fatto! Bel lavoro."); }); }
+  else if (t.matches('[data-act="outcome"]')) patch("attempts", t.dataset.id, { outcome: t.value });
+  else if (t.matches('[data-act="pstatus"]')) patch("prizes", t.dataset.id, { status: t.value });
+  else if (t.matches('[data-act="cstatus"]')) patch("contacts", t.dataset.id, { status: t.value });
+  else if (t.id === "areaFilter") { ui.area = t.value; renderBoard(); }
+  else if (t.id === "outcomeFilter") { ui.outcome = t.value; renderAttempts(); }
+  else if (t.id === "kindFilter") { ui.ckind = t.value; renderContacts(); }
+});
+let searchT = 0;
+$("#taskSearch").addEventListener("input", e => { clearTimeout(searchT); searchT = setTimeout(() => { ui.q = e.target.value; renderBoard(); }, 150); });
+
+/* ---------- Connettori ---------- */
+function calInput() { const s = new Date(); s.setHours(0, 0, 0, 0); return { fullText: "Boleòn", orderBy: "startTime", startTime: stamp(s), endTime: stamp(new Date(s.getTime() + 60 * 86400000)), pageSize: 20 }; }
+const CAL_DENY = ["needs_reauth", "server_not_connected", "blocked_by_policy", "approval_required", "not_in_manifest", "selection_required"];
+function onCal(ev) {
+  if (ev.type === "data") { const p = ev.result?.payload; S.cal = Array.isArray(p?.events) ? p.events : []; S.calErr = null; }
+  else { S.calErr = ev.error?.code || "upstream_error"; if (CAL_DENY.includes(S.calErr)) S.cal = null; }
+  if (currentView() === "oggi") renderCal();
+}
+async function connectCal(btn) {
+  btn.disabled = true;
+  try { const r = await mcp.callTool("Google Calendar", "list_events", calInput()); onCal({ type: "data", result: r }); }
+  catch (e) { onCal({ type: "error", error: e }); }
+  finally { btn.disabled = false; }
+}
+function onTrig(ev) {
+  if (ev.type === "data") { const d = ev.result?.payload?.data; S.trig = Array.isArray(d) ? d.find(t => /^Bole[oò]n/i.test(String(t.name || ""))) || null : null; S.trigErr = null; }
+  else { S.trigErr = ev.error?.code || "upstream_error"; if (CAL_DENY.includes(S.trigErr)) S.trig = null; }
+  if (currentView() === "oggi") renderAuto();
+}
+async function initMcp() {
+  mcp = await use("mcp");
+  if (!mcp) { render(); return; }
+  mcp.watchTool("Google Calendar", "list_events", calInput(), onCal, { refetchInterval: 15 * 60 * 1000 });
+  mcp.watchTool("Claude Code Remote", "list_triggers", { limit: 20 }, onTrig, { refetchInterval: 60 * 60 * 1000 });
+}
+async function initSample() {
+  sample = await use("sample");
+  if (!sample) claudeOff("Claude risponde qui quando apri il cruscotto su claude.ai o nell'app di Claude.");
+}
+
+/* ---------- App sul computer ---------- */
+async function drawIcon() {
+  try { await document.fonts.load('180px "Beth Ellen"'); } catch {}
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  const g = cv.getContext("2d");
+  g.fillStyle = "#8f2b45"; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "#c08430"; g.beginPath(); g.arc(196, 196, 18, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#f4f0e8"; g.font = '180px "Beth Ellen", Georgia, serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("B", 122, 140);
+  return cv.toDataURL("image/png");
+}
+function notifyBody() {
+  const late = S.tasks.filter(t => open(t) && mine(t) && daysTo(t.due) !== null && daysTo(t.due) < 0).length;
+  const dueToday = S.tasks.filter(t => open(t) && mine(t) && daysTo(t.due) === 0).length;
+  const calls = S.attempts.filter(a => a.outcome === "attesa" && a.followUp && daysTo(a.followUp) <= 0).length;
+  const parts = [];
+  if (late) parts.push(`${late} ${late === 1 ? "attività in ritardo" : "attività in ritardo"}`);
+  if (dueToday) parts.push(`${dueToday} da fare oggi`);
+  if (calls) parts.push(`${calls} ${calls === 1 ? "richiamo" : "richiami"}`);
+  return parts.length ? "Boleòn: " + parts.join(", ") + "." : "";
+}
+async function notifyOnce(force) {
+  if (!desktop?.notification) return;
+  let last = ""; try { last = localStorage.getItem("cruscotto-notified") || ""; } catch {}
+  if (!force && last === today()) return;
+  const body = notifyBody();
+  if (!body) return;
+  try { await desktop.notification.show({ body }); try { localStorage.setItem("cruscotto-notified", today()); } catch {} } catch {}
+}
+async function initDesktop() {
+  desktop = await use("desktop");
+  if (desktop?.notification) {
+    drawIcon().then(u => desktop.app?.dock?.setIcon(u)).catch(() => {});
+    const st = await desktop.permissions?.state("notifications").catch(() => "unavailable");
+    if (st === "granted") setTimeout(() => notifyOnce(false), 4000);
+    else if (st === "prompt") {
+      const nb = $("#notifBtn"); nb.hidden = false;
+      nb.onclick = async () => { try { const r = await desktop.permissions.request(["notifications"]); if (r.notifications === "granted") { nb.hidden = true; notifyOnce(true); toast("Notifiche attive."); } else toast("Notifiche non attivate."); } catch { toast("Non riesco ad attivare le notifiche ora."); } };
+    }
+  } else if (desktop?.install) {
+    const s = await desktop.install.state().catch(() => "unavailable");
+    if (s === "available") {
+      const ib = $("#installBtn"); ib.hidden = false;
+      ib.onclick = async () => { const r = await desktop.install.request().catch(() => "failed"); if (r === "installed") ib.hidden = true; else if (r !== "cancelled") toast("Installazione non disponibile qui."); };
+    }
+  }
+}
+
+showView();
+initDb(); initMcp(); initSample(); initDesktop();
+}
+</script>

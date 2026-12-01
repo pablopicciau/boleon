@@ -928,8 +928,9 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 | **Chiave Umami** (sola lettura) | ⏳ Da inserire | Visite del mese (anche da ChatGPT, Perplexity, Gemini…) nel report automatico |
 | **Gmail** (boleon.art@gmail.com) | ⏳ Da collegare | Claude prepara le bozze delle email (stampa, spazi, premi); le invii tu |
 | **App desktop di Claude + browser** | ⏳ Da installare | Claude fa i lavori "da pannello" senza API (Bing, Search Console, Crawler Hints, Pinterest, profili d'arte) |
-| Test AI automatico (API) | 🔜 Da febbraio 2027 | Le 12 domande del §9 poste in automatico |
-| Buffer (social) | 🔜 Tra 2–3 settimane | Post programmati su Instagram, Pinterest, YouTube |
+| **Cruscotto Boleòn** (app privata dentro Claude) | ✅ Attivo dal 1/12/2026 | Attività del piano, tentativi e richiami, premi e bandi, contatti, test sulle AI; agenda e controllo mensile in diretta; "Chiedi a Claude" per il piano del giorno e le bozze. Installabile come app dall'app desktop di Claude. **Link: https://claude.ai/artifact/EamApGmDaznwk1umrdrfT8** |
+| ~~Test AI automatico via API~~ | ❌ Scartato (1/12/2026) | Regola dell'utente: solo l'abbonamento Claude, niente API a pagamento. Il test resta manuale, guidato dal cruscotto (domande da copiare + tabella dei risultati) |
+| ~~Buffer per i social~~ | ❌ Scartato (1/12/2026) | Stessa regola: niente servizi esterni in più. I post li prepara Claude (anche dal cruscotto: "Idee per i post") e li pubblichi tu con gli strumenti gratuiti di Instagram e Pinterest |
 
 **Come completare le voci ⏳**
 - [ ] **Token Cloudflare e chiave Umami**: apri la sessione Claude **"Boleòn – chiavi e sblocco robot AI"**
@@ -940,7 +941,20 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
       **Impostazioni → Claude Code → Remote Control** attiva il collegamento. Scrivi a Claude "app
       aperta": ti guida a collegare il browser e a fare l'accesso ai siti (una volta sola).
 
-**Regola fissa**: anche con gli accessi, Claude chiede conferma prima di inviare email, pubblicare,
-pagare o cambiare impostazioni importanti.
+**Regole fisse**
+- Anche con gli accessi, Claude chiede conferma prima di inviare email, pubblicare, pagare o cambiare
+  impostazioni importanti.
+- **Solo l'abbonamento Claude** (decisione del 1/12/2026): niente API a pagamento né servizi esterni
+  in più. Le chiavi gratuite dei tuoi servizi (Cloudflare, Umami) restano, perché servono solo a
+  leggere e sistemare cose che hai già.
+
+**Come si usa il cruscotto**
+- **Oggi**: il percorso delle 8 settimane, cosa fare adesso (spunta quando è fatto), richiami,
+  scadenze, agenda, stato delle automazioni e "Chiedi a Claude".
+- **Attività**: il tabellone (da fare · in corso · in attesa · fatto); le frecce spostano le schede.
+- **Tentativi**: ogni email, candidatura o proposta con la data per richiamare.
+- **Premi e bandi**, **Contatti** (con "Scrivi con Claude" per la bozza) e **Test sulle AI** (le 12
+  domande da copiare e la tabella dei risultati).
+- Le sessioni di Claude e il controllo mensile aggiornano il cruscotto da soli.
 
 > Prossima revisione consigliata: **dopo il primo test sulle AI** (settimana 8, fine gennaio 2027).

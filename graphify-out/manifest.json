@@ -426,9 +426,9 @@
     "semantic_hash": "9b31786b637be3c13978bec4c2330752"
   },
   "CLAUDE.md": {
-    "mtime": 1795722909.558268,
-    "seen": 1795722990.022842,
-    "ast_hash": "636c29dfae4d777684115a83e486812d",
+    "mtime": 1796169136.7061913,
+    "seen": 1796169141.2229812,
+    "ast_hash": "0aa2cbdaefffbd887bcd91df0d9e27b4",
     "semantic_hash": ""
   },
   "README.md": {
@@ -438,9 +438,9 @@
     "semantic_hash": "dbfdb958312674723017642ac491fa6d"
   },
   "docs/piano-marketing.md": {
-    "mtime": 1795722969.205481,
-    "seen": 1795722990.0228443,
-    "ast_hash": "4e66086bf15a09deb0088ad9a38a50ad",
+    "mtime": 1796169136.7054486,
+    "seen": 1796169141.2229848,
+    "ast_hash": "eafa659e9a47a2fffa5d7e57a094c5f8",
     "semantic_hash": ""
   },
   "docs/piano-spedizioni.md": {
@@ -663,6 +663,12 @@
     "mtime": 1795721324.0378652,
     "seen": 1795722990.0228508,
     "ast_hash": "033637225ae6588d5f33af00b091fe1c",
+    "semantic_hash": ""
+  },
+  "strumenti/cruscotto.html": {
+    "mtime": 1796169117.529152,
+    "seen": 1796169141.2229884,
+    "ast_hash": "d05e1633a01bec1fd29d641f5d01abd3",
     "semantic_hash": ""
   },
   "package-lock.json": {
