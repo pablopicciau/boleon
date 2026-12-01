@@ -55,10 +55,9 @@ Ha ragione: è **esattamente** il pezzo che manca, e questo piano serve a costru
 
 **Le prime azioni (questa settimana)**
 
-- [ ] 👤 **PRIMA DI TUTTO — sbloccare i robot delle AI su Cloudflare** (10 minuti). Oggi Cloudflare
-      **blocca** i robot di ChatGPT (GPTBot), Claude (ClaudeBot) e **Perplexity** (PerplexityBot): per
-      Perplexity il sito è invisibile. In più dice a Gemini e Apple di non usare il sito. È una
-      protezione che Cloudflare attiva da sola sui domini nuovi. → [§8.0](#80-cloudflare-sbloccare-i-robot-delle-ai-10-minuti)
+- [x] ✅ **Robot delle AI sbloccati su Cloudflare** (fatto da Claude via API il 1° dicembre 2026, strada A):
+      GPTBot (ChatGPT), ClaudeBot e PerplexityBot prima ricevevano "accesso negato", ora entrano; tolto
+      anche il blocco "Cloudflare Managed content" dal robots.txt. → [§8.0](#80-cloudflare-sbloccare-i-robot-delle-ai-10-minuti)
 - [ ] 👤 **URGENTE, se ti interessa**: [Premio Mestre di Pittura 2027](https://www.premiomestredipittura.eu/iscrizione). Iscrizione solo online **entro domenica 29 novembre 2026**, quota 50 €. È aperto ad artisti da tutta Italia e dall'estero, senza limiti di età o di stile. La mostra dei finalisti si tiene al MUVE di Mestre dal 9 aprile al 16 maggio 2027. Leggi il regolamento ufficiale prima di pagare, e chiedi alla segreteria se puoi esporre col nome d'arte. → [§5.3 C2](#c2-premi-e-open-call-seri)
 - [ ] 👤 **Bing Webmaster Tools** (10 minuti: importi tutto da Google Search Console). → [§8.1](#81-bing-webmaster-tools-10-minuti)
 - [ ] 👤 **Cloudflare → Crawler Hints** acceso (2 minuti: avvisa Bing a ogni modifica del sito). → [§8.2](#82-cloudflare-crawler-hints-2-minuti)
@@ -77,7 +76,7 @@ Ha ragione: è **esattamente** il pezzo che manca, e questo piano serve a costru
 | **ChatGPT** (ricerca) | Il proprio robot (OAI-SearchBot) più motori di ricerca partner, storicamente Bing | Bing Webmaster Tools, robots.txt aperto (fatto) |
 | **Copilot** (Microsoft) | Indice di Bing | Bing Webmaster Tools |
 | **Claude** (ricerca web) | Secondo le analisi pubblicate nel 2025, Brave Search | Nessun pannello di iscrizione: Brave scopre i siti dai link → servono link esterni |
-| **Perplexity** | Il proprio indice (PerplexityBot) più altre fonti | ⚠️ Oggi PerplexityBot è **bloccato da Cloudflare**: va sbloccato (§8.0). Poi fonti esterne |
+| **Perplexity** | Il proprio indice (PerplexityBot) più altre fonti | ✅ PerplexityBot sbloccato su Cloudflare il 1° dicembre 2026 (§8.0). Poi fonti esterne |
 
 Conseguenza pratica: **non basta Google**. Più posti diversi parlano di te, più è facile che
 *ogni* assistente ti trovi.
@@ -164,7 +163,7 @@ Aggiornato al 26 novembre 2026. Nessuna azione richiesta da parte tua.
   la tua storia in inglese e in italiano e le descrizioni complete. Contiene la precisazione
   "da non confondere con lo scrittore Roberto Bolaño".
 - **robots.txt**: i robot di tutte le AI sono benvenuti (OpenAI, Anthropic, Perplexity, Google, Apple, Microsoft…).
-  ⚠️ Però Cloudflare oggi ne blocca alcuni per conto suo: va sistemato dal pannello (§8.0).
+  ✅ Il blocco che Cloudflare aggiungeva per conto suo è stato tolto il 1° dicembre 2026 (§8.0).
 - **Traduzioni vere in 6 lingue** della tua storia, delle descrizioni delle opere e del testo sulle
   stampe. ⚠️ Prima le pagine in inglese, spagnolo e nelle altre lingue mostravano questi testi **in
   italiano**, perché la traduzione automatica non funzionava più. Ora le traduzioni sono salvate nel
@@ -494,7 +493,7 @@ proprio questo che le AI raccolgono.
 
 ### 8.0 Cloudflare: sbloccare i robot delle AI (10 minuti)
 
-**Cosa succede oggi** (verificato il 26 novembre 2026):
+**Cosa succedeva** (verificato il 26 novembre 2026, risolto il 1° dicembre 2026):
 - Cloudflare risponde "accesso negato" (errore 403) ai robot **GPTBot** (OpenAI), **ClaudeBot**
   (Anthropic) e **PerplexityBot** (il motore di ricerca di Perplexity).
 - Cloudflare aggiunge in cima al robots.txt un blocco suo ("Cloudflare Managed content"): dice a
@@ -514,6 +513,15 @@ possono finire nei dati di addestramento.
 
 > ✅ **Scelta dell'utente (27/11/2026): strada A, tutto aperto.** Lo sblocco lo fa Claude con il token
 > Cloudflare (§14); i passaggi qui sotto restano come riserva, se il token non c'è.
+>
+> ✅ **Fatto il 1° dicembre 2026** (Claude, via API con il token Cloudflare): nelle impostazioni dei
+> robot messi su "nessun blocco" l'**addestramento** (prima "non consentito") e gli **assistenti
+> AI** (prima bloccati sulle pagine con pubblicità); **spenti** il robots.txt gestito da Cloudflare e
+> la sincronizzazione delle preferenze. Gli altri blocchi erano già spenti e non c'erano regole
+> firewall personalizzate. **Verifica**: GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot e
+> Claude-SearchBot entrano tutti (risposta 200) e il robots.txt è solo il nostro. Il controllo
+> mensile lo ricontrolla e, se Cloudflare riblocca, ripristina da solo. **I passaggi qui sotto non
+> servono più.**
 
 **Come fare** (menu come li chiama la guida di Cloudflare):
 - [ ] 1. **dash.cloudflare.com** → scegli il dominio **boleon.it**.
@@ -641,7 +649,7 @@ AI di Boleòn e **da dove** lo hanno preso.
 
 | Settimana | 👤 Tu | 🤖 Claude |
 |---|---|---|
-| **1** (fino al 6 dic) | **Cloudflare: sblocco robot AI (§8.0)** · Premio Mestre (se vuoi, entro il 29/11) · Bing Webmaster Tools · Crawler Hints · bio Instagram · dimensioni delle 3 opere · decisione sulla tiratura | Verifica dei robot sbloccati · dimensioni e tiratura sul sito e nei dati strutturati |
+| **1** (fino al 6 dic) | ✅ ~~Cloudflare: sblocco robot AI (§8.0)~~ fatto il 1/12 · Premio Mestre (se vuoi, entro il 29/11) · Bing Webmaster Tools · Crawler Hints · bio Instagram · dimensioni delle 3 opere · decisione sulla tiratura | Verifica dei robot sbloccati · dimensioni e tiratura sul sito e nei dati strutturati |
 | **2** | Account business Pinterest + codice di verifica · 3 bacheche · primi 10 pin · Google Alerts | Codice Pinterest sul sito · sitemap delle immagini |
 | **3** | Canale YouTube + primi 2 Shorts (mani che dipingono) · profilo Behance · profili in Keystatic | Cartella stampa (/stampa) |
 | **4** | Profili Saatchi Art + Artmajeur · titoli e dimensioni delle 5 foto in attesa | Schede delle 5 nuove opere, descrizioni e traduzioni |
@@ -924,7 +932,7 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 | **Ambiente di lavoro "boleon"** (Claude) | ✅ Creato | Le sessioni partono già pronte (dipendenze installate); le chiavi restano separate dagli altri progetti. Rete limitata a GitHub, boleon.it e ai servizi con chiave. **Per le prossime sessioni su Boleòn scegli l'ambiente "boleon".** |
 | **Google Calendar** (pablopicciau@gmail.com) | ✅ 14 eventi | Premio Mestre (28/11), un promemoria ogni lunedì per le 8 settimane (§10.1), routine del primo lunedì del mese da febbraio, Arte Fiera, bandi di primavera, Premio Kafka, Paratissima |
 | **Controllo mensile automatico** | ✅ Il 2 di ogni mese alle 10:17 | Sessione automatica: sito, robot delle AI, pubblicazioni, visite, presenza nelle ricerche, traduzioni → report in `docs/report/` + notifica sul telefono |
-| **Token Cloudflare** (solo boleon.it) | ⏳ Da inserire | Sblocco dei robot delle AI (strada A) fatto da Claude e controllato ogni mese |
+| **Token Cloudflare** (solo boleon.it) | ✅ Inserito il 1° dicembre 2026 | Sblocco dei robot delle AI (strada A) **fatto** il 1/12 e controllato ogni mese |
 | **Chiave Umami** (sola lettura) | ⏳ Da inserire | Visite del mese (anche da ChatGPT, Perplexity, Gemini…) nel report automatico |
 | **Gmail** (boleon.art@gmail.com) | ⏳ Da collegare | Claude prepara le bozze delle email (stampa, spazi, premi); le invii tu |
 | **App desktop di Claude + browser** | ⏳ Da installare | Claude fa i lavori "da pannello" senza API (Bing, Search Console, Crawler Hints, Pinterest, profili d'arte) |
@@ -933,8 +941,11 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 | ~~Buffer per i social~~ | ❌ Scartato (1/12/2026) | Stessa regola: niente servizi esterni in più. I post li prepara Claude (anche dal cruscotto: "Idee per i post") e li pubblichi tu con gli strumenti gratuiti di Instagram e Pinterest |
 
 **Come completare le voci ⏳**
-- [ ] **Token Cloudflare e chiave Umami**: apri la sessione Claude **"Boleòn – chiavi e sblocco robot AI"**
-      (nell'elenco delle sessioni) e segui le istruzioni: ti spiega come creare il token e apre i moduli sicuri.
+- [x] **Token Cloudflare**: inserito e usato il 1° dicembre 2026 (token "Claude boleon 2").
+- [ ] 👤 **Cancella i vecchi token** in Cloudflare (icona del profilo → Profilo → Token API): tieni solo
+      "Claude boleon 2". Un token vecchio era stato incollato in chat, quindi non va più usato.
+- [ ] **Chiave Umami**: cloud.umami.is → **Settings → API keys → Create key**; poi chiedi a Claude di
+      aprire il modulo sicuro (non incollarla mai in chat). Se il tuo piano non ha "API keys", si salta.
 - [ ] **Gmail**: claude.ai → **Impostazioni → Connettori → Gmail → Connetti** → scegli
       **boleon.art@gmail.com** (non l'indirizzo personale).
 - [ ] **App desktop**: scaricala da **claude.ai/download**, accedi con lo stesso account, poi in
