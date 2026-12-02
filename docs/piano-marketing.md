@@ -1,6 +1,6 @@
 # Piano Marketing & Visibilità — Boleòn (versione 2)
 
-> **Documento vivo**: lo seguiamo e lo aggiorniamo insieme. Ultima revisione: **26 novembre 2026**.
+> **Documento vivo**: lo seguiamo e lo aggiorniamo insieme. Ultima revisione: **2 dicembre 2026** (aggiunto il §15, scambio artisti).
 > Sostituisce la versione 1 del 21 ottobre 2026.
 >
 > **Obiettivo**: quando qualcuno cerca "Boleòn" (o "Boleon"), oppure un *pittore astratto italiano
@@ -26,6 +26,7 @@
 12. [Testi pronti da copiare](#12-testi-pronti-da-copiare)
 13. [Fonti](#13-fonti)
 14. [Automazione: strumenti e accessi](#14-automazione-strumenti-e-accessi)
+15. [Scambio artisti in Europa (Culture Moves Europe)](#15-scambio-artisti-in-europa-culture-moves-europe)
 
 Come si usa: le caselle `[ ]` sono cose da fare; quando una è fatta diventa `[x]`. Le voci con
 **👤 Tu** le fai tu (servono i tuoi account o la tua persona), quelle con **🤖 Claude** le faccio io
@@ -933,12 +934,12 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 |---|---|---|
 | **Ambiente di lavoro "boleon"** (Claude) | ✅ Creato | Le sessioni partono già pronte (dipendenze installate); le chiavi restano separate dagli altri progetti. Rete limitata a GitHub, boleon.it e ai servizi con chiave. **Per le prossime sessioni su Boleòn scegli l'ambiente "boleon".** |
 | **Google Calendar** (pablopicciau@gmail.com) | ✅ 14 eventi | Premio Mestre (28/11), un promemoria ogni lunedì per le 8 settimane (§10.1), routine del primo lunedì del mese da febbraio, Arte Fiera, bandi di primavera, Premio Kafka, Paratissima |
-| **Controllo mensile automatico** | ✅ Il 2 di ogni mese alle 10:17 | Sessione automatica: sito, robot delle AI, pubblicazioni, visite, presenza nelle ricerche, traduzioni → report in `docs/report/` + notifica sul telefono |
+| **Controllo mensile automatico** | ✅ Il 2 di ogni mese alle 10:17 | Sessione automatica: sito, robot delle AI, pubblicazioni, visite, presenza nelle ricerche, traduzioni → report in `docs/report/` + notifica sul telefono. Il primo giro (2/12) è andato bene ma non ha potuto salvare il report: alla sessione automatica mancava il repository. Istruzioni corrette lo stesso giorno: ora lo collega da sola e, se non ci riesce, salva il report nel cruscotto |
 | **Token Cloudflare** (solo boleon.it) | ✅ Inserito il 1° dicembre 2026 | Sblocco dei robot delle AI (strada A) **fatto** il 1/12 e controllato ogni mese |
 | ~~Chiave Umami~~ | ❌ Non serve (2/12/2026) | Su Umami le chiavi API sono solo nel piano Pro (20 $ al mese): scartate, per la regola "solo abbonamento Claude". Nel report mensile Claude usa le **statistiche gratuite di Cloudflare** (traffico complessivo, robot compresi). Le persone vere e le visite da ChatGPT, Perplexity e Gemini le vedi tu, gratis, su cloud.umami.is (§8.7) |
 | **Gmail** (boleon.art@gmail.com) | ⏳ Da rifare (2/12: collegamento rimasto a metà) | Claude prepara le bozze delle email (stampa, spazi, premi); le invii tu |
 | **App desktop di Claude + browser** | ⏳ Da installare | Claude fa i lavori "da pannello" senza API (Bing, Search Console, Crawler Hints, Pinterest, profili d'arte) |
-| **Cruscotto Boleòn** (app privata dentro Claude) | ✅ Attivo dal 1/12/2026 | Attività del piano, tentativi e richiami, premi e bandi, contatti, test sulle AI; agenda e controllo mensile in diretta; "Chiedi a Claude" per il piano del giorno e le bozze. Installabile come app dall'app desktop di Claude. **Link: https://claude.ai/artifact/EamApGmDaznwk1umrdrfT8** |
+| **Cruscotto Boleòn** (app privata dentro Claude) | ✅ Attivo dal 1/12/2026 | Attività del piano, tentativi e richiami, **scambio artisti** (§15), premi e bandi, contatti, test sulle AI; agenda e controllo mensile in diretta; "Chiedi a Claude" per il piano del giorno e le bozze. Installabile come app dall'app desktop di Claude. **Link: https://claude.ai/artifact/EamApGmDaznwk1umrdrfT8** |
 | ~~Test AI automatico via API~~ | ❌ Scartato (1/12/2026) | Regola dell'utente: solo l'abbonamento Claude, niente API a pagamento. Il test resta manuale, guidato dal cruscotto (domande da copiare + tabella dei risultati) |
 | ~~Buffer per i social~~ | ❌ Scartato (1/12/2026) | Stessa regola: niente servizi esterni in più. I post li prepara Claude (anche dal cruscotto: "Idee per i post") e li pubblichi tu con gli strumenti gratuiti di Instagram e Pinterest |
 
@@ -967,8 +968,119 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
   scadenze, agenda, stato delle automazioni e "Chiedi a Claude".
 - **Attività**: il tabellone (da fare · in corso · in attesa · fatto); le frecce spostano le schede.
 - **Tentativi**: ogni email, candidatura o proposta con la data per richiamare.
+- **Scambio artisti**: i candidati per Culture Moves Europe, chi hai scritto, chi ha risposto, la lettera
+  d'invito (§15).
 - **Premi e bandi**, **Contatti** (con "Scrivi con Claude" per la bozza) e **Test sulle AI** (le 12
   domande da copiare e la tabella dei risultati).
 - Le sessioni di Claude e il controllo mensile aggiornano il cruscotto da soli.
 
 > Prossima revisione consigliata: **dopo il primo test sulle AI** (settimana 8, fine gennaio 2027).
+
+---
+
+## 15. Scambio artisti in Europa (Culture Moves Europe)
+
+**Perché farlo**: lavorare qualche settimana accanto a un artista serio di un altro Paese fa crescere
+il lavoro e crea **fonti indipendenti vere** (§5.3): l'open studio, la pagina sul sito del partner, la
+sua galleria che ti nomina, i post di chi ti ospita. Paga l'Unione europea.
+
+### 15.1 Il bando in breve (verificato il 2/12/2026)
+
+- **Chi**: artisti che vivono in un Paese di Europa Creativa (l'Italia va bene).
+- **Dove**: un solo luogo, in un altro Paese di Europa Creativa (non l'Italia; **Regno Unito e
+  Svizzera no**).
+- **Quanto**: da 7 a 60 giorni di fila.
+- **Soldi**:
+  - 85 € al giorno;
+  - viaggio: 400 € (sotto 5.000 km) oppure 800 €;
+  - altri 400 € se viaggi in treno o pullman;
+  - extra per figli, visto e accessibilità.
+- **Scadenze 2027**: 31 gennaio, 28 febbraio, 31 marzo, 30 aprile (l'ultima), alle 23:59.
+  - La domanda si fa in inglese sul portale del Goethe-Institut.
+  - La risposta arriva entro 8 settimane.
+  - Conviene fare domanda almeno 4 mesi prima di partire.
+- **Una sola borsa individuale a testa** fino a luglio 2028.
+- **Serve una lettera d'invito in inglese**:
+  - firmata e datata dal partner, che copra tutte le date;
+  - con il tuo **nome vero**, quello della domanda. Il partner lo verrà a sapere: chiedigli
+    riservatezza; in pubblico resti "Boleòn".
+- **Link ufficiali**:
+  - [bando](https://culture.ec.europa.eu/culture-moves-europe/call-for-individual-mobility);
+  - [regolamento (PDF)](https://culture.ec.europa.eu/sites/default/files/2026-09/culture-moves-europe-call-individual-mobility-2026-2027-call-document.pdf);
+  - [guida alla lettera d'invito (modello UE 2025–26)](https://culture.ec.europa.eu/sites/default/files/2025-09/template-invitation-letter-international-partner_call-individual-mobility-2025_2026.pdf).
+
+**L'idea dello scambio**: tu fai domanda indicando l'artista come partner; l'artista fa una domanda sua
+indicando te come ospite in Italia. Due domande separate, due viaggi pagati. Chi ha già avuto la borsa
+(per esempio Ingrid Simons) può ospitarti ma non può venire.
+
+### 15.2 I candidati (verificati il 2/12/2026, tutti nel cruscotto)
+
+Scelti con queste regole:
+- artisti con mostre, gallerie o residenze vere;
+- che vivono in un Paese valido;
+- vicini all'acquerello astratto, all'acqua e alle forme organiche.
+
+Ogni scheda del cruscotto ha il link alle opere: **decidi tu con l'occhio** (Claude non vede le immagini).
+
+| Nome | Dove | Cosa fa | Affinità | Come scrivere |
+|---|---|---|---|---|
+| Ingrid Simons | Eindhoven (NL) | Grandi inchiostri fluidi su carta; residenze ogni anno; ha già una borsa CME (può ospitarti, non venire) | alta | Instagram @simons.ingrid, info@ingridsimons.com |
+| Hedwig Eberle | Monaco (DE) | Acquerello e china astratti, galleria Jahn und Jahn | alta | Tramite la galleria |
+| Ruth Morán | Spagna | Linee e macchie organiche su carta, l'acqua; residenza a Roma | alta | Tramite la galleria Ángeles Baños |
+| Jo Lewis | Francia? | Gocce d'inchiostro e acqua in movimento. **Verificare dove vive**: se nel Regno Unito non vale | alta | Email |
+| Paolo Colombo | Atene (GR) | Maestro dell'acquerello, italiano: un affiancamento ("imparare") | alta, ambizioso | Tramite la galleria Bernier/Eliades |
+| Konstantinos Mouchtaridis | Atene e Serres (GR) | Giovane; tempera e acquerello sulla natura | media | Tramite la galleria Kalfayan |
+| Ana Manso | Lisbona (PT) | Astrazione a colori fluidi | media, ambiziosa | Tramite la galleria Pedro Cera |
+| Laura Garcia Karras | Parigi (FR) | Olio con forme floreali e organiche | media | Tramite la galleria |
+| Kyara van Meel | Paesi Bassi | Forme biomorfe, olio e carboncino | media | Tramite la galleria |
+| Francesca Pinoni | Cipro | Acquerello sul ritmo dell'acqua; emergente | media, riserva | LinkedIn o Saatchi Art |
+| Water & Rock | Thassos (GR) | Residenza nella natura gestita da artiste: **piano B** (circa 1.250–1.650 € per 22 giorni, da confermare) | media | Email o Instagram |
+
+**Scartati**:
+- Lorraine Defleur: vive in Australia.
+- Artisti che vivono nel Regno Unito o in Svizzera.
+- Profili Instagram che comparivano nelle ricerche ma che nessuna fonte confermava: non vogliamo
+  scrivere a persone che non esistono.
+- Nomi molto affermati (per esempio Chioma Ebinama, Martha Jungwirth): stile lontano e poche
+  probabilità di risposta.
+
+### 15.3 Passo passo
+
+- [ ] 👤 **Entro il 6/12**: nel cruscotto, scheda **Scambio artisti**, apri "Vedi le opere" di ognuno e
+      segna **Mi piace** o **No**. I "No" vanno in archivio.
+- [ ] 👤 **Entro il 13/12**: scrivi ai tuoi 3 preferiti.
+  1. Premi "Scrivi il messaggio con Claude".
+  2. Completa la frase tra parentesi quadre (cosa ti colpisce di un'opera).
+  3. Incolla il messaggio su Instagram o nell'email.
+  4. Premi "Segna come scritto": dopo 8 giorni il cruscotto ti ricorda di richiamare.
+- [ ] 👤 **Entro il 20/12**: un solo promemoria a chi non ha risposto, poi scrivi ad altri 2–3.
+- [ ] 👤 **Entro il 10/1**: videochiamata con chi ha detto sì per decidere:
+  - il periodo (da giugno 2027);
+  - la durata (2–4 settimane);
+  - cosa fare insieme: studio condiviso, scambio di tecniche, open studio finale.
+- [ ] 👤 **Entro il 24/1**: lettera d'invito firmata (la bozza è nel cruscotto: "Bozza della lettera
+      d'invito").
+- [ ] 🤖 **Claude**: i testi in inglese della domanda, appena c'è un partner.
+- [ ] 👤 **Entro il 31/1**: invia la domanda. Se non sei pronto, ci sono il 28/2, il 31/3 e il 30/4.
+
+### 15.4 Instagram: come lo usiamo
+
+- **Collegamento automatico: no.** Ci sono due ostacoli:
+  - servirebbero l'API di Meta, un account business e una revisione dell'app, cioè un servizio
+    esterno, contro la regola "solo abbonamento";
+  - i messaggi automatici violano le regole di Instagram e fanno bloccare l'account.
+- **Cosa fa il cruscotto al suo posto**:
+  - incolli il link del profilo e nasce la scheda;
+  - "Profilo Instagram" e "Apri la chat" si aprono con un tocco;
+  - Claude scrive il messaggio in inglese, con la traduzione per te: lo incolli e segni la data;
+  - quando arriva la risposta la incolli nella scheda e Claude prepara la tua.
+- **Trovare altri artisti (5 minuti al giorno)**:
+  - cerca gli hashtag `#abstractwatercolor` `#contemporarywatercolor` `#inkonpaper` `#worksonpaper`
+    `#aquarelleabstraite` `#acuarelaabstracta` `#aguarelaabstrata` `#abstraktesaquarell`;
+  - guarda chi seguono e chi taggano le gallerie serie.
+- **Prima di aggiungere un artista, controlla tre cose**:
+  - che abbia mostre o un sito;
+  - che viva in un Paese valido;
+  - che scriva in inglese.
+- **Più avanti, con l'app desktop di Claude**: Claude potrà guardare i profili con il browser, solo
+  per leggerli e mai per mandare messaggi.

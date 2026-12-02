@@ -137,8 +137,25 @@ dialog::backdrop{background:rgb(20 16 12 / .45)}
 .matrix select{border:1px solid var(--line);border-radius:6px;padding:5px;background:var(--bg);font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;max-width:calc(100vw - 32px)}
 .toast:empty{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Scambio artisti */
+.cme{display:grid;gap:14px 28px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);margin-bottom:22px}
+.cme .big{font-size:30px;font-weight:700;line-height:1.15;color:var(--accent)}
+.cme ul{margin:0;padding-left:18px}
+.cme li{margin:4px 0}
+.funnel{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.quick input{flex:1 1 260px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);min-height:40px;font-size:16px}
+.group{margin-top:22px}
+.group>h3{display:flex;gap:8px;align-items:baseline}
+.group>h3 .muted{font-weight:500}
+.item .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.item .links{display:flex;flex-wrap:wrap;gap:6px}
+.rate{display:inline-flex;gap:6px}
+.rate button.yes[aria-pressed=true]{background:var(--w-done);border-color:var(--leaf)}
+.rate button.no[aria-pressed=true]{background:var(--w-doing);border-color:var(--accent)}
 @media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols>.c1{grid-column:1/-1}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.cols,.qgrid,.two{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}.stations{grid-template-columns:repeat(8,minmax(96px,1fr))}.brand h1{font-size:40px}}
+@media (max-width:700px){.cols,.qgrid,.two,.cme{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}.stations{grid-template-columns:repeat(8,minmax(96px,1fr))}.brand h1{font-size:40px}}
 @media (prefers-reduced-motion:no-preference){.ring{transition:background .4s}}
 </style>
 
@@ -154,6 +171,7 @@ dialog::backdrop{background:rgb(20 16 12 / .45)}
   <a href="#oggi" data-tab="oggi">Oggi</a>
   <a href="#attivita" data-tab="attivita">Attività<span class="n" id="n-attivita"></span></a>
   <a href="#tentativi" data-tab="tentativi">Tentativi<span class="n" id="n-tentativi"></span></a>
+  <a href="#scambio" data-tab="scambio">Scambio artisti<span class="n" id="n-scambio"></span></a>
   <a href="#premi" data-tab="premi">Premi e bandi</a>
   <a href="#contatti" data-tab="contatti">Contatti</a>
   <a href="#test-ai" data-tab="test-ai">Test sulle AI</a>
@@ -243,6 +261,43 @@ dialog::backdrop{background:rgb(20 16 12 / .45)}
     <div class="list" id="attemptList"></div>
   </section>
 
+  <section class="view band" id="v-scambio" hidden>
+    <div class="panel cme">
+      <div>
+        <h2 style="margin-bottom:2px">Culture Moves Europe</h2>
+        <p class="muted small" style="margin:0 0 12px">Borsa dell'UE per lavorare da 7 a 60 giorni con un artista di un altro Paese.</p>
+        <div class="small muted">Prossima scadenza per la domanda</div>
+        <div class="big" id="cmeNext"></div>
+        <div class="small" id="cmeAfter"></div>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div>
+        <h3>Come funziona, in breve</h3>
+        <ul class="small">
+          <li>Si va in un Paese di Europa Creativa diverso dall'Italia (Regno Unito e Svizzera no), per 7–60 giorni di fila.</li>
+          <li>Ti danno 85 € al giorno, 400 € per il viaggio (800 € oltre 5.000 km) e altri 400 € se viaggi in treno o pullman.</li>
+          <li>Serve una <b>lettera d'invito in inglese</b> firmata dal partner, che copra tutte le date.</li>
+          <li>La risposta arriva entro 8 settimane: fai domanda almeno 4 mesi prima di partire. Una sola borsa a testa fino a luglio 2028.</li>
+          <li><b>Lo scambio</b>: anche il partner fa la sua domanda indicando te come ospite in Italia. Due viaggi pagati, due domande separate.</li>
+        </ul>
+        <div class="row-actions" id="cmeLinks"></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <h2 style="margin:0">Artisti partner</h2>
+      <span class="spacer"></span>
+      <button class="btn" data-act="claude-rank">Chi contatto per primo?</button>
+      <button class="btn primary" data-act="new" data-c="partners">Aggiungi a mano</button>
+    </div>
+    <form class="quick" id="quickAdd">
+      <label for="quickIn" class="sr-only">Link Instagram, nome utente o sito</label>
+      <input id="quickIn" placeholder="Incolla il link Instagram di un artista (o @nome)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn" type="submit">Aggiungi</button>
+    </form>
+    <p class="muted small" style="margin:0">Instagram non si collega in automatico: servirebbero permessi di Meta e i messaggi automatici fanno bloccare l'account. Qui apri profilo e chat con un tocco, Claude scrive il messaggio, tu lo incolli e segni la data.</p>
+    <div id="partnerGroups"></div>
+  </section>
+
   <section class="view band" id="v-premi" hidden>
     <div class="toolbar">
       <h2 style="margin:0">Premi e bandi</h2>
@@ -311,7 +366,7 @@ const opt = (list, v) => list.map(([k, l]) => `<option value="${esc(k)}"${String
 const label = (list, v) => (list.find(([k]) => String(k) === String(v)) || [v, v])[1];
 
 const STATUS = [["todo", "Da fare"], ["doing", "In corso"], ["waiting", "In attesa"], ["done", "Fatto"]];
-const AREAS = [["sito", "Sito"], ["profili", "Profili e social"], ["piattaforme", "Piattaforme d'arte"], ["mostre", "Mostre"], ["premi", "Premi e bandi"], ["stampa", "Stampa e blog"], ["collezionisti", "Collezionisti"], ["tecnico", "Tecnico"], ["altro", "Altro"]];
+const AREAS = [["sito", "Sito"], ["profili", "Profili e social"], ["piattaforme", "Piattaforme d'arte"], ["mostre", "Mostre"], ["premi", "Premi e bandi"], ["scambio", "Scambio artisti"], ["stampa", "Stampa e blog"], ["collezionisti", "Collezionisti"], ["tecnico", "Tecnico"], ["altro", "Altro"]];
 const WHO = [["tu", "Tu"], ["claude", "Claude"]];
 const KINDS = [["email", "Email"], ["candidatura", "Candidatura"], ["proposta", "Proposta di mostra"], ["post", "Post o profilo"], ["altro", "Altro"]];
 const OUTCOMES = [["attesa", "In attesa di risposta"], ["positivo", "Risposta positiva"], ["negativo", "Risposta negativa"], ["nessuna", "Nessuna risposta"]];
@@ -324,6 +379,23 @@ const ENGINES = ["ChatGPT", "Gemini", "Google (risposta AI)", "Claude", "Perplex
 const QUESTIONS = ["Chi è Boleòn?", "Chi è Boleon pittore?", "Che tipo di arte fa Boleòn?", "Dove posso comprare un'opera di Boleòn?", "Quali sono i pittori astratti italiani contemporanei emergenti?", "Ci sono artisti italiani contemporanei anonimi?", "Dove comprare acquerelli astratti originali di un artista italiano?", "Su quali pittori astratti italiani emergenti vale la pena puntare come collezionista?", "Who is Boleòn the painter?", "Emerging Italian abstract painters to collect", "Anonymous contemporary Italian artist watercolor", "Where can I buy an original abstract watercolor by an Italian artist?"];
 const ANSWERS = [["", "—"], ["0", "Non nomina Boleòn"], ["1", "Nomina Boleòn"], ["2", "Nomina e cita boleon.it"]];
 const PLAN = "https://github.com/pablopicciau/boleon/blob/main/docs/piano-marketing.md";
+const PKINDS = [["artista", "Artista"], ["spazio", "Studio o spazio di artisti"], ["residenza", "Residenza"]];
+const PSTATUS = [["valutare", "Da valutare"], ["contattare", "Da contattare"], ["contattato", "Scritto, in attesa"], ["risposto", "Ha risposto"], ["dialogo", "In dialogo"], ["accordo", "Accordo, lettera d'invito"], ["no", "Non interessato"], ["silenzio", "Nessuna risposta"]];
+const CHANNELS = [["instagram", "Instagram"], ["email", "Email"], ["sito", "Sito, galleria o altro"]];
+const FIT = [["alta", "Affinità alta"], ["media", "Affinità media"], ["capire", "Da capire"]];
+const RATING = [["", "Non ancora deciso"], ["si", "Mi piace"], ["no", "Non fa per me"]];
+const CME = {
+  cutoffs: ["2027-01-31", "2027-02-28", "2027-03-31", "2027-04-30"],
+  links: [["Bando ufficiale", "https://culture.ec.europa.eu/culture-moves-europe/call-for-individual-mobility"], ["Regolamento (PDF)", "https://culture.ec.europa.eu/sites/default/files/2026-09/culture-moves-europe-call-individual-mobility-2026-2027-call-document.pdf"], ["Guida alla lettera d'invito", "https://culture.ec.europa.eu/sites/default/files/2025-09/template-invitation-letter-international-partner_call-individual-mobility-2025_2026.pdf"]]
+};
+const IG_RESERVED = ["p", "reel", "reels", "tv", "stories", "explore", "accounts", "direct"];
+function igHandle(s) {
+  let v = String(s || "").trim();
+  const m = /instagram\.com\/([^/?#\s]+)/i.exec(v);
+  if (m) v = m[1];
+  v = v.replace(/^@/, "").toLowerCase();
+  return /^[a-z0-9._]{1,30}$/.test(v) && !IG_RESERVED.includes(v) ? v : "";
+}
 
 const SCHEMA = {
   tasks: { name: "attività", fields: [
@@ -357,13 +429,30 @@ const SCHEMA = {
     { k: "email", l: "Email", t: "email", half: 1 },
     { k: "next", l: "Prossimo passo entro", t: "date", half: 1 },
     { k: "link", l: "Sito o profilo", t: "url", ph: "https://…" },
-    { k: "notes", l: "Note", t: "area" }] }
+    { k: "notes", l: "Note", t: "area" }] },
+  partners: { name: "artista partner", fields: [
+    { k: "name", l: "Nome", t: "text", req: 1 },
+    { k: "kind", l: "Tipo", t: "select", o: PKINDS, d: "artista", half: 1 },
+    { k: "place", l: "Città e Paese", t: "text", ph: "es. Lione, Francia", half: 1 },
+    { k: "handle", l: "Instagram", t: "text", ph: "nome utente o link", norm: 1, half: 1 },
+    { k: "channel", l: "Canale per scrivere", t: "select", o: CHANNELS, d: "instagram", half: 1 },
+    { k: "email", l: "Email", t: "email", half: 1 },
+    { k: "site", l: "Sito o pagina delle opere", t: "url", ph: "https://…", half: 1 },
+    { k: "status", l: "Stato", t: "select", o: PSTATUS, d: "valutare", half: 1 },
+    { k: "rating", l: "Ti piace?", t: "select", o: RATING, d: "", half: 1 },
+    { k: "sentAt", l: "Scritto il", t: "date", half: 1 },
+    { k: "followUp", l: "Richiama il", t: "date", half: 1 },
+    { k: "fit", l: "Affinità", t: "select", o: FIT, d: "capire", half: 1 },
+    { k: "source", l: "Dove l'ho trovato", t: "url", ph: "https://…", half: 1 },
+    { k: "style", l: "Cosa fa", t: "area" },
+    { k: "why", l: "Perché può funzionare", t: "area" },
+    { k: "reply", l: "Risposta ricevuta e note", t: "area", ph: "Incolla qui la sua risposta: Claude la usa per scrivere la tua." }] }
 };
-const COLLS = ["tasks", "attempts", "prizes", "contacts", "aitests"];
+const COLLS = ["tasks", "attempts", "prizes", "contacts", "aitests", "partners"];
 
-const S = { tasks: [], attempts: [], prizes: [], contacts: [], aitests: [], monthly: null, cal: null, calErr: null, calAt: 0, trig: null, trigErr: null };
+const S = { tasks: [], attempts: [], prizes: [], contacts: [], aitests: [], partners: [], monthly: null, cal: null, calErr: null, calAt: 0, trig: null, trigErr: null };
 const loaded = {};
-const ui = { who: "all", area: "", q: "", outcome: "", ckind: "", showDone: false };
+const ui = { who: "all", area: "", q: "", outcome: "", ckind: "", showDone: false, showArch: false };
 let db = null, mcp = null, sample = null, desktop = null, editing = null;
 const busy = new Set();
 const use = async name => { try { return (await window.claude?.use?.(name)) ?? null; } catch { return null; } };
@@ -397,6 +486,8 @@ async function write(path, fn) {
 }
 const setStatus = (id, status) => write("tasks/" + id, () => db.collection("tasks").doc(id).update({ status, updated: Date.now() }));
 const patch = (c, id, data) => write(c + "/" + id, () => db.collection(c).doc(id).update({ ...data, updated: Date.now() }));
+const plusDays = (s, n) => { const d = parseDay(s) || new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const sentPatch = p => ({ sentAt: p?.sentAt || today(), followUp: p?.followUp || plusDays(p?.sentAt || today(), 8) });
 
 /* ---------- Calcoli ---------- */
 const open = t => t.status !== "done";
@@ -426,10 +517,13 @@ function render() {
   $("#n-attivita").textContent = lateMine ? String(lateMine) : "";
   const calls = S.attempts.filter(a => a.outcome === "attesa" && a.followUp && daysTo(a.followUp) <= 0).length;
   $("#n-tentativi").textContent = calls ? String(calls) : "";
+  const pTodo = partnerDue().length;
+  $("#n-scambio").textContent = pTodo ? String(pTodo) : "";
   const v = currentView();
   if (v === "oggi") renderOggi();
   else if (v === "attivita") renderBoard();
   else if (v === "tentativi") renderAttempts();
+  else if (v === "scambio") renderScambio();
   else if (v === "premi") renderPrizes();
   else if (v === "contatti") renderContacts();
   else if (v === "test-ai") renderTests();
@@ -460,12 +554,17 @@ function renderOggi() {
       : '<li class="empty">Niente in scadenza questa settimana. Guarda il <a href="#attivita">tabellone</a> per le prossime.</li>';
 
   const fol = S.attempts.filter(a => a.outcome === "attesa" && a.followUp && daysTo(a.followUp) <= 3).sort((a, b) => a.followUp.localeCompare(b.followUp));
-  $("#followList").innerHTML = fol.length ? fol.map(a => `<li><span class="grow"><button class="linkbtn" data-act="edit" data-c="attempts" data-id="${esc(a.id)}">${esc(a.target)}</button><br><span class="m">${esc(label(KINDS, a.kind))} del ${esc(fmt(a.date))} · richiama ${dueText(a.followUp)}</span></span></li>`).join("")
+  const pfol = S.partners.filter(p => (p.status === "contattato" && p.followUp && daysTo(p.followUp) <= 3) || p.status === "risposto")
+    .sort((a, b) => (a.status === "risposto" ? "0" : a.followUp).localeCompare(b.status === "risposto" ? "0" : b.followUp));
+  $("#followList").innerHTML = fol.length || pfol.length ? pfol.map(p => `<li><span class="grow"><a href="#scambio">${esc(p.name)}</a><br><span class="m">Scambio artisti · ${p.status === "risposto" ? '<span class="late-t">ha risposto: tocca a te</span>' : `scritto il ${esc(fmt(p.sentAt))} · richiama ${dueText(p.followUp)}`}</span></span></li>`).join("")
+    + fol.map(a => `<li><span class="grow"><button class="linkbtn" data-act="edit" data-c="attempts" data-id="${esc(a.id)}">${esc(a.target)}</button><br><span class="m">${esc(label(KINDS, a.kind))} del ${esc(fmt(a.date))} · richiama ${dueText(a.followUp)}</span></span></li>`).join("")
     : '<li class="empty">Nessun richiamo in vista. Quando scrivi a qualcuno, <button class="linkbtn" data-act="new" data-c="attempts">registralo</button> con la data per richiamare.</li>';
 
   const dl = S.prizes.filter(p => p.deadline && daysTo(p.deadline) >= 0 && !["no", "saltato", "vinto", "finalista"].includes(p.status)).sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 4);
   const check = S.prizes.filter(p => p.status === "verificare");
-  $("#deadList").innerHTML = (dl.length ? dl.map(p => `<li><span class="grow"><button class="linkbtn" data-act="edit" data-c="prizes" data-id="${esc(p.id)}">${esc(p.name)}</button><br><span class="m">${esc(countdown(p.deadline))} · ${esc(label(PRIZE_STATUS, p.status))}</span></span></li>`).join("") : '<li class="empty">Nessuna scadenza registrata.</li>')
+  const cme = cmeNext();
+  const cmeRow = cme && daysTo(cme) <= 75 ? `<li><span class="grow"><a href="#scambio">Culture Moves Europe</a><br><span class="m">${esc(countdown(cme))} · domanda per lo scambio</span></span></li>` : "";
+  $("#deadList").innerHTML = cmeRow + (dl.length ? dl.map(p => `<li><span class="grow"><button class="linkbtn" data-act="edit" data-c="prizes" data-id="${esc(p.id)}">${esc(p.name)}</button><br><span class="m">${esc(countdown(p.deadline))} · ${esc(label(PRIZE_STATUS, p.status))}</span></span></li>`).join("") : cmeRow ? "" : '<li class="empty">Nessuna scadenza registrata.</li>')
     + check.map(p => `<li><span class="grow m">Da aggiornare: <button class="linkbtn" data-act="edit" data-c="prizes" data-id="${esc(p.id)}">${esc(p.name)}</button> (hai inviato la candidatura?)</span></li>`).join("");
 
   renderCal();
@@ -503,7 +602,10 @@ function renderAuto() {
     const t = S.trig;
     const next = t.next_run_at ? new Date(t.next_run_at) : null;
     const last = t.last_run;
-    items.push(`<li><span class="grow"><span class="t">Controllo mensile automatico</span><br><span class="m">${t.enabled === false ? "in pausa" : next && !isNaN(next) ? "prossimo: " + esc(next.toLocaleDateString("it-IT", { day: "numeric", month: "long" })) + " alle " + esc(next.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })) : "attivo"}${last?.status ? " · ultimo esito: " + esc(String(last.status).toLowerCase() === "succeeded" ? "riuscito" : String(last.status).toLowerCase()) : ""}</span></span></li>`);
+    const runText = s => /SUCCEEDED/i.test(s) ? "riuscito" : /FAIL|ERROR|CANCEL/i.test(s) ? "non riuscito" : /RUNNING|PENDING|START/i.test(s) ? "in corso" : "";
+    const lastDay = last?.fired_at ? new Date(last.fired_at) : null;
+    const lastTxt = last?.status && runText(last.status) ? " · ultimo esito: " + runText(last.status) + (lastDay && !isNaN(lastDay) ? " (" + lastDay.toLocaleDateString("it-IT", { day: "numeric", month: "short" }) + ")" : "") : "";
+    items.push(`<li><span class="grow"><span class="t">Controllo mensile automatico</span><br><span class="m">${t.enabled === false ? "in pausa" : next && !isNaN(next) ? "prossimo: " + esc(next.toLocaleDateString("it-IT", { day: "numeric", month: "long" })) + " alle " + esc(next.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })) : "attivo"}${esc(lastTxt)}</span></span></li>`);
   } else if (!m) {
     items.push(`<li><span class="grow"><span class="t">Controllo mensile automatico</span><br><span class="m">il 2 di ogni mese alle 10:17, con notifica sul telefono</span></span></li>`);
   }
@@ -551,6 +653,71 @@ function renderContacts() {
   }).join("") : `<p class="empty">${loaded.contacts || !db ? "Ancora nessun contatto. Aggiungi giornalisti, spazi, gallerie o collezionisti: Claude ti aiuta a scrivere a ciascuno." : "Carico…"}</p>`;
 }
 
+/* ---------- Scambio artisti ---------- */
+function cmeNext() { return CME.cutoffs.find(d => daysTo(d) >= 0) || null; }
+function partnerDue() { return S.partners.filter(p => p.status === "risposto" || (p.status === "contattato" && p.followUp && daysTo(p.followUp) <= 0)); }
+const archived = p => ["no", "silenzio"].includes(p.status) || (p.rating === "no" && ["valutare", "contattare"].includes(p.status || "valutare"));
+const FIT_ORDER = { alta: 0, media: 1, capire: 2 };
+const byInterest = (a, b) => (b.rating === "si") - (a.rating === "si") || (FIT_ORDER[a.fit] ?? 2) - (FIT_ORDER[b.fit] ?? 2) || String(a.name).localeCompare(String(b.name));
+const PGROUPS = [
+  ["Hanno risposto: tocca a te", p => ["risposto", "dialogo"].includes(p.status), byInterest],
+  ["Accordo e lettera d'invito", p => p.status === "accordo", byInterest],
+  ["Scritto, in attesa di risposta", p => p.status === "contattato", (a, b) => String(a.followUp || "9").localeCompare(String(b.followUp || "9"))],
+  ["Da contattare", p => p.status === "contattare", byInterest],
+  ["Da valutare", p => !p.status || p.status === "valutare", byInterest]
+];
+function renderScambio() {
+  const next = cmeNext();
+  $("#cmeNext").textContent = next ? fmt(next, { day: "numeric", month: "long", year: "numeric" }) : "bando chiuso";
+  const n = next ? daysTo(next) : null;
+  const later = next ? CME.cutoffs.filter(d => d > next) : [];
+  $("#cmeAfter").innerHTML = next ? `${n === 0 ? "scade oggi" : `tra ${n} ${n === 1 ? "giorno" : "giorni"}`}${later.length ? ` · poi ${later.map(d => esc(fmt(d, { day: "numeric", month: "short" }))).join(", ")} (l'ultima)` : " · è l'ultima"}` : "Controlla se è uscito un nuovo bando.";
+  const links = $("#cmeLinks");
+  if (!links.children.length) links.innerHTML = CME.links.map(([l, u]) => `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("");
+  const P = S.partners;
+  const cnt = list => P.filter(p => list.includes(p.status)).length;
+  const funnel = [["Candidati", P.filter(p => !archived(p)).length], ["Scritti", cnt(["contattato", "risposto", "dialogo", "accordo", "no", "silenzio"])], ["Risposte", cnt(["risposto", "dialogo", "accordo", "no"])], ["Accordi", cnt(["accordo"])]];
+  $("#funnel").innerHTML = funnel.map(([l, k]) => `<span class="chip">${esc(l)}: ${k}</span>`).join("");
+  if (!loaded.partners && db) { $("#partnerGroups").innerHTML = '<p class="empty">Carico…</p>'; return; }
+  const live = P.filter(p => !archived(p));
+  let html = PGROUPS.map(([title, test, sort]) => {
+    const items = live.filter(test).sort(sort);
+    return items.length ? `<div class="group"><h3>${esc(title)} <span class="muted">${items.length}</span></h3><div class="list">${items.map(partnerCard).join("")}</div></div>` : "";
+  }).join("");
+  const arch = P.filter(archived).sort(byInterest);
+  if (arch.length) html += `<div class="group"><h3>Archivio <span class="muted">${arch.length}</span> <button class="linkbtn small" data-act="togarch">${ui.showArch ? "Nascondi" : "Mostra"}</button></h3>${ui.showArch ? `<div class="list">${arch.map(partnerCard).join("")}</div>` : '<p class="small muted" style="margin:0">Chi non ti piace, ha detto no o non ha risposto. Non si perde nulla.</p>'}</div>`;
+  $("#partnerGroups").innerHTML = html || '<p class="empty">Ancora nessun candidato. Incolla qui sopra il link Instagram di un artista che ti piace.</p>';
+}
+function partnerCard(p) {
+  const id = esc(p.id), h = p.handle ? esc(p.handle) : "";
+  const st = p.status || "valutare";
+  const site = safeUrl(p.site), src = safeUrl(p.source);
+  const links = [
+    h ? `<a class="btn small" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">Profilo Instagram</a>` : `<a class="btn small" href="https://www.google.com/search?q=${encodeURIComponent(p.name + " instagram")}" target="_blank" rel="noopener">Trova l'Instagram</a>`,
+    h ? `<a class="btn small" href="https://ig.me/m/${h}" target="_blank" rel="noopener">Apri la chat</a>` : "",
+    site ? `<a class="btn small" href="${esc(site)}" target="_blank" rel="noopener">Vedi le opere</a>` : "",
+    src && src !== site ? `<a class="btn small ghost" href="${esc(src)}" target="_blank" rel="noopener">Fonte</a>` : ""
+  ].join("");
+  const dm = (p.channel || "instagram") === "instagram";
+  const main = st === "valutare" || st === "contattare" ? ["claude-partner", dm ? "Scrivi il messaggio con Claude" : "Scrivi l'email con Claude"]
+    : st === "contattato" ? ["claude-partner", "Promemoria con Claude"]
+    : st === "accordo" ? ["claude-letter", "Bozza della lettera d'invito"]
+    : ["claude-partner", "Rispondi con Claude"];
+  const quick = st === "valutare" || st === "contattare" ? `<button class="btn small" data-act="psent" data-id="${id}">Segna come scritto</button>`
+    : st === "contattato" ? `<button class="btn small" data-act="preply" data-id="${id}">È arrivata la risposta</button>`
+    : st === "risposto" || st === "dialogo" ? `<button class="btn small" data-act="claude-letter" data-id="${id}">Lettera d'invito</button>` : "";
+  const when = st === "contattato" ? `<span class="small">${p.sentAt ? "scritto il " + esc(fmt(p.sentAt)) : "scritto"}${p.followUp ? " · richiama " + dueText(p.followUp) : ""}</span>` : p.sentAt ? `<span class="small muted">scritto il ${esc(fmt(p.sentAt))}</span>` : "";
+  return `<div class="item">
+<div class="head"><span class="t">${esc(p.name)}</span><span class="chip ${p.fit === "alta" ? "done" : p.fit === "media" ? "todo" : ""}">${esc(label(FIT, p.fit || "capire"))}</span></div>
+<span class="muted small">${[esc(p.place), esc(label(PKINDS, p.kind || "artista")), h ? "@" + h : ""].filter(Boolean).join(" · ")}</span>
+${p.style ? `<span>${esc(p.style)}</span>` : ""}${p.why ? `<span class="small"><b>Perché:</b> ${esc(p.why)}</span>` : ""}${p.reply ? `<span class="small"><b>Risposta e note:</b> ${esc(p.reply)}</span>` : ""}${p.email ? `<span class="small mail">${esc(p.email)}</span>` : ""}
+<div class="links">${links}</div>
+<div class="ctl"><select data-act="pstat" data-id="${id}" aria-label="Stato: ${esc(p.name)}">${opt(PSTATUS, st)}</select><span class="rate" role="group" aria-label="Ti piace?"><button class="btn small yes" data-act="prate" data-v="si" data-id="${id}" aria-pressed="${p.rating === "si"}">Mi piace</button><button class="btn small no" data-act="prate" data-v="no" data-id="${id}" aria-pressed="${p.rating === "no"}">No</button></span></div>
+${when}
+<div class="foot"><button class="btn small primary" data-act="${main[0]}" data-id="${id}">${main[1]}</button>${quick}<button class="btn small" data-act="edit" data-c="partners" data-id="${id}">Modifica</button></div>
+</div>`;
+}
+
 function renderTests() {
   const ql = $("#qList");
   if (!ql.children.length) ql.innerHTML = QUESTIONS.map((q, i) => `<li><span class="num">${i + 1}</span><span class="txt">${esc(q)}</span><button class="btn small" data-act="copyq" data-i="${i}">Copia</button></li>`).join("");
@@ -568,7 +735,7 @@ function cellSet(t, nums) {
 }
 
 /* ---------- Viste ---------- */
-const VIEWS = ["oggi", "attivita", "tentativi", "premi", "contatti", "test-ai"];
+const VIEWS = ["oggi", "attivita", "tentativi", "scambio", "premi", "contatti", "test-ai"];
 function currentView() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "oggi"; }
 function showView() {
   const v = currentView();
@@ -579,18 +746,18 @@ function showView() {
 window.addEventListener("hashchange", showView);
 
 /* ---------- Editor ---------- */
-function openEditor(c, id) {
+function openEditor(c, id, pre, focus) {
   const sc = SCHEMA[c];
   const item = id ? S[c].find(x => x.id === id) : null;
   if (id && !item) return;
   editing = { c, id };
   const fields = sc.fields.map(f => {
-    let v = item ? item[f.k] : (f.d === "today" ? today() : f.d);
+    let v = pre && f.k in pre ? pre[f.k] : item ? item[f.k] : (f.d === "today" ? today() : f.d);
     v = v ?? "";
     const idf = "f-" + f.k;
     let input;
     if (f.t === "select") input = `<select id="${idf}" name="${f.k}">${opt(f.o, v)}</select>`;
-    else if (f.t === "area") input = `<textarea id="${idf}" name="${f.k}">${esc(v)}</textarea>`;
+    else if (f.t === "area") input = `<textarea id="${idf}" name="${f.k}"${f.ph ? ` placeholder="${esc(f.ph)}"` : ""}>${esc(v)}</textarea>`;
     else input = `<input id="${idf}" name="${f.k}" type="${f.t === "url" ? "url" : f.t}" value="${esc(v)}"${f.req ? " required" : ""}${f.ph ? ` placeholder="${esc(f.ph)}"` : ""}>`;
     return `<div class="field${f.half ? " half" : ""}"><label for="${idf}">${esc(f.l)}</label>${input}</div>`;
   });
@@ -599,6 +766,7 @@ function openEditor(c, id) {
   if (pair.length) html.push(`<div class="two">${pair.join("")}</div>`);
   $("#editorForm").innerHTML = `<h2>${item ? "Modifica " : "Nuovo: "}${esc(sc.name)}</h2>${html.join("")}<div class="dlg-actions">${item ? '<button type="button" class="btn left danger" id="delBtn">Elimina</button>' : ""}<button type="button" class="btn" id="cancelBtn">Annulla</button><button type="submit" class="btn primary">Salva</button></div>`;
   $("#editor").showModal();
+  if (focus) { const el = $("#f-" + focus); if (el) { el.focus(); if (el.select && el.tagName === "INPUT") el.select(); } }
   $("#cancelBtn").onclick = () => $("#editor").close();
   const del = $("#delBtn");
   if (del) del.onclick = async () => {
@@ -615,10 +783,12 @@ $("#editorForm").addEventListener("submit", async e => {
   const data = {};
   for (const f of sc.fields) {
     let v = $("#f-" + f.k).value.trim();
+    if (f.norm && v) { const h = igHandle(v); if (!h) { toast("Nome utente Instagram non valido: copia il link del profilo."); return; } v = h; }
     if (f.t === "url" && v && !safeUrl(v)) { toast("Il link deve iniziare con https://"); return; }
     if (f.req && !v) { toast("Compila: " + f.l); return; }
     data[f.k] = f.num ? Number(v) || 0 : v;
   }
+  if (c === "partners" && data.status === "contattato") Object.assign(data, sentPatch(data));
   const now = Date.now();
   const item = id ? S[c].find(x => x.id === id) : null;
   let ok;
@@ -652,7 +822,7 @@ $("#testForm").addEventListener("submit", async e => {
 
 /* ---------- Claude ---------- */
 function claudeOff(msg) {
-  for (const b of document.querySelectorAll('#askPanel button, [data-act="claude-mail"], [data-act="claude-prize"]')) b.disabled = true;
+  for (const b of document.querySelectorAll('#askPanel button, [data-act="claude-mail"], [data-act="claude-prize"], [data-act="claude-rank"]')) b.disabled = true;
   $("#askOut").textContent = msg;
 }
 const sampleMsg = c => ({ not_granted: "Hai scelto di non usare Claude in questa pagina.", sampling_disabled: "Claude non è disponibile per questo account.", rate_limited: "Troppe richieste o limite d'uso raggiunto: riprova più tardi.", session_expired: "Accedi di nuovo a Claude e riprova.", refused: "Claude non può rispondere a questa richiesta: prova a riformularla.", empty_completion: "Nessuna risposta: prova a chiedere in modo più semplice.", prompt_too_large: "Troppe informazioni per una sola richiesta.", capability_disabled: "Claude non è disponibile in questa vista." }[c] || "Collegamento interrotto: riprova.");
@@ -662,7 +832,9 @@ function context() {
     .map(t => `- ${t.title} [${label(STATUS, t.status)}${t.who === "claude" ? ", se ne occupa Claude" : ""}${t.due ? ", entro " + t.due : ""}]`).join("\n");
   const fol = S.attempts.filter(a => a.outcome === "attesa").slice(0, 10).map(a => `- ${a.target} (${label(KINDS, a.kind)} del ${a.date}${a.followUp ? ", richiamare il " + a.followUp : ""})`).join("\n");
   const pr = S.prizes.filter(p => p.deadline && daysTo(p.deadline) >= 0).map(p => `- ${p.name}: scadenza ${p.deadline}, ${label(PRIZE_STATUS, p.status)}`).join("\n");
-  return `Oggi è ${today()}.\nAttività aperte:\n${openList || "nessuna"}\nTentativi in attesa di risposta:\n${fol || "nessuno"}\nScadenze di premi e bandi:\n${pr || "nessuna"}`;
+  const pp = S.partners.filter(p => !archived(p));
+  const pOpen = pp.filter(p => ["contattato", "risposto", "dialogo", "accordo"].includes(p.status)).map(p => `- ${p.name}: ${label(PSTATUS, p.status)}${p.status === "contattato" && p.followUp ? ", richiamare il " + p.followUp : ""}`).join("\n");
+  return `Oggi è ${today()}.\nAttività aperte:\n${openList || "nessuna"}\nTentativi in attesa di risposta:\n${fol || "nessuno"}\nScadenze di premi e bandi:\n${pr || "nessuna"}\nScambio artisti (Culture Moves Europe, prossima scadenza per la domanda: ${cmeNext() || "nessuna"}): ${pp.length} candidati, di cui ${pp.filter(p => !p.status || p.status === "valutare").length} da valutare.\n${pOpen || "Nessun artista contattato finora."}`;
 }
 async function ask(prompt, out, stopBtn, done) {
   if (!sample) { out.textContent = "Claude è disponibile aprendo il cruscotto su claude.ai o nell'app di Claude."; done?.(); return; }
@@ -710,6 +882,30 @@ function prizeFor(p) {
   return `${IDENTITY}\n\nAiutami a preparare la candidatura a questo bando.\nBando: ${p.name}\nScadenza: ${p.deadline || "da verificare"}\nQuota: ${p.fee || "da verificare"}\nLink: ${p.link || "-"}\nNote: ${p.notes || "-"}\n\nDammi: 1) una checklist pratica di cosa preparare (foto, titoli, dimensioni, testi), ricordando di leggere il regolamento ufficiale e di chiedere se si può partecipare con il nome d'arte; 2) una presentazione dell'artista di circa 600 caratteri adatta a un bando; 3) due righe su come scegliere le opere da candidare. Non inventare requisiti del bando: dove non li conosci, scrivi "verifica nel regolamento".`;
 }
 
+const CME_FACTS = `Culture Moves Europe (programma Europa Creativa dell'UE, gestito dal Goethe-Institut), bando 2026–2027 per la mobilità individuale: soggiorno di 7–60 giorni consecutivi in un Paese di Europa Creativa diverso da quello di residenza; 85 € al giorno più il viaggio; domande con scadenze mensili fino al 30 aprile 2027; serve una lettera d'invito in inglese, firmata dal partner, che copra tutte le date; il partner può essere un artista o un'organizzazione e non ha costi. Idea di scambio: anche il partner può fare una domanda sua, indicando Boleòn come ospite in Italia (una sola borsa a testa fino a luglio 2028).`;
+const SIGN_EN = "Boleòn is a contemporary Italian abstract painter, anonymous by choice, who paints watercolours by hand on paper.";
+function partnerInfo(p) {
+  return `Nome: ${p.name}\nTipo: ${label(PKINDS, p.kind || "artista")}\nDove: ${p.place || "-"}\nInstagram: ${p.handle ? "@" + p.handle : "-"}\nCanale per scrivere: ${label(CHANNELS, p.channel || "instagram")}\nCosa fa: ${p.style || "-"}\nPerché può funzionare: ${p.why || "-"}\nStato: ${label(PSTATUS, p.status || "valutare")}${p.sentAt ? "\nPrimo messaggio inviato il: " + p.sentAt : ""}\nRisposta ricevuta e note: ${p.reply || "-"}`;
+}
+function partnerMsg(p) {
+  const st = p.status || "valutare";
+  const dm = (p.channel || "instagram") === "instagram";
+  const form = dm ? "messaggio diretto su Instagram" : "email";
+  let task;
+  if (st === "contattato") task = `Scrivi un promemoria breve e gentile (${dm ? "massimo 350 caratteri" : "massimo 70 parole, con oggetto"}) che riprende il primo ${form} senza insistere e lascia la porta aperta (es. "no worries if the timing isn't right").`;
+  else if (["risposto", "dialogo", "accordo"].includes(st)) task = `Leggi la risposta ricevuta (in "Risposta ricevuta e note") e scrivi la risposta di Boleòn (${dm ? "massimo 900 caratteri" : "massimo 200 parole"}). Se c'è interesse, proponi passi concreti: un periodo indicativo tra giugno e ottobre 2027 da decidere insieme, una durata di 2–4 settimane, cosa fare insieme (lavorare nello stesso studio, scambiarsi tecniche, un open studio o una piccola presentazione finale, conoscere artisti e spazi del posto), una videochiamata; spiega che servirà una lettera d'invito e offri di mandare una bozza pronta da adattare e firmare. Se ci sono dubbi o un no, rispondi con gentilezza e lascia un buon ricordo.`;
+  else if (p.kind && p.kind !== "artista") task = `Scrivi il primo ${form} (${dm ? "massimo 800 caratteri" : "oggetto più massimo 170 parole"}) per chiedere se possono ospitare Boleòn per 2–4 settimane con una borsa Culture Moves Europe e firmare la lettera d'invito; chiedi periodi liberi nel 2027, condizioni ed eventuale quota (la borsa dà 85 € al giorno). Presenta Boleòn in una riga: "${SIGN_EN}" con https://boleon.it.`;
+  else task = `Scrivi il primo ${form} (${dm ? "massimo 800 caratteri" : "oggetto più massimo 170 parole"}) per proporre uno scambio tra artisti. Struttura: saluto con il nome; una frase sincera sul suo lavoro basata solo sulle informazioni qui sopra, più il segnaposto [cosa mi ha colpito di un'opera precisa] da completare a mano, perché tu non vedi le opere; chi è Boleòn in una riga: "${SIGN_EN}" con https://boleon.it; la proposta: Boleòn passerebbe 2–4 settimane nella sua città lavorando accanto all'artista, con una borsa dell'UE (Culture Moves Europe), e se le interessa l'artista può fare domanda a sua volta per venire in Italia; per l'artista nessun costo, serve solo una lettera d'invito; chiudi con una domanda leggera come "Would you be open to a short chat?".`;
+  return `${IDENTITY}\n\n${CME_FACTS}\n\nArtista o spazio:\n${partnerInfo(p)}\n\nCompito: ${task}\nScrivi in inglese, con tono caldo, rispettoso e diretto: niente adulazione esagerata, niente fretta, al massimo un'emoji. Non inventare mostre, opere o dettagli che non sono qui. Firma "Boleòn" con https://boleon.it e @boleon.art.\nRestituisci prima il testo in inglese pronto da copiare${dm ? "" : ' (con la riga "Subject: …" in cima)'}, poi una riga "— Traduzione per te —" e la traduzione in italiano.`;
+}
+function letterFor(p) {
+  return `${IDENTITY}\n\n${CME_FACTS}\n\nPartner:\n${partnerInfo(p)}\n\nPrepara la bozza della lettera d'invito in inglese che il partner copierà sulla sua carta intestata, firmerà e daterà, da caricare nella domanda Culture Moves Europe. Deve contenere: nome, indirizzo, email e sito del partner (segnaposto tra parentesi quadre dove mancano); due o tre righe di presentazione del partner basate solo sulle informazioni qui sopra; il nome della persona invitata come nella domanda, [Nome e cognome legale], "known as the artist Boleòn"; luogo e date esatte del soggiorno [dal … al …, numero di giorni], identiche a quelle della domanda; le attività previste (lavoro in studio insieme, scambio di tecniche di acquerello e inchiostro, un open studio o una presentazione finale, incontri con artisti e spazi del posto); la conferma esplicita della collaborazione per tutta la durata; luogo, data e firma. Nessuna promessa di denaro. Poi scrivi in italiano, in 4 righe, cosa controllare prima di caricarla (firma e data, date identiche alla domanda, tutta la durata coperta, confronto con la guida ufficiale della Commissione) e ricorda che la lettera rivela al partner il nome vero di Boleòn: si può chiedere riservatezza.`;
+}
+function rankPrompt() {
+  const list = S.partners.filter(p => !archived(p)).sort(byInterest).map(p => `- ${p.name} (${p.place || "?"}; ${label(PKINDS, p.kind || "artista")}; ${label(FIT, p.fit || "capire")}; gradimento: ${label(RATING, p.rating || "")}; stato: ${label(PSTATUS, p.status || "valutare")}): ${p.style || ""}${p.why ? " Perché: " + p.why : ""}`).join("\n");
+  return `${IDENTITY}\n\n${CME_FACTS}\n\nOggi è ${today()}. Prossima scadenza per la domanda: ${cmeNext() || "nessuna"}.\nCandidati per lo scambio:\n${list || "nessuno"}\n\nRispondi in italiano semplice, in massimo 16 righe: 1) i primi 3 da contattare questa settimana, in ordine, con una riga di motivo ciascuno (conta molto il "Mi piace" di Boleòn, poi l'affinità con l'acquerello astratto, l'acqua e le forme organiche, poi la probabilità che rispondano; segnala chi va prima verificato); 2) un calendario a ritroso fino alla scadenza (primo messaggio, richiamo, videochiamata, lettera firmata, domanda), con le date; 3) cosa fare se nessuno risponde entro 10 giorni. Non inventare informazioni sugli artisti.`;
+}
+
 /* ---------- Azioni ---------- */
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); toast("Copiato."); } catch { toast("Seleziona il testo e copialo a mano."); }
@@ -730,6 +926,17 @@ document.addEventListener("click", async e => {
   else if (a === "claude-mail") { const c = S.contacts.find(x => x.id === b.dataset.id); if (c) claudeDialog("Bozza per " + c.name, mailFor(c)); }
   else if (a === "claude-prize") { const p = S.prizes.find(x => x.id === b.dataset.id); if (p) claudeDialog("Candidatura: " + p.name, prizeFor(p)); }
   else if (a === "calconnect") connectCal(b);
+  else if (a === "togarch") { ui.showArch = !ui.showArch; renderScambio(); }
+  else if (a === "claude-rank") claudeDialog("Chi contatto per primo?", rankPrompt());
+  else if (["claude-partner", "claude-letter", "psent", "preply", "prate"].includes(a)) {
+    const p = S.partners.find(x => x.id === b.dataset.id);
+    if (!p) return;
+    if (a === "claude-partner") claudeDialog((p.status === "contattato" ? "Promemoria per " : ["risposto", "dialogo", "accordo"].includes(p.status) ? "Risposta a " : "Messaggio per ") + p.name, partnerMsg(p));
+    else if (a === "claude-letter") claudeDialog("Lettera d'invito: " + p.name, letterFor(p));
+    else if (a === "psent") { const fu = plusDays(today(), 8); if (await patch("partners", p.id, { status: "contattato", sentAt: today(), followUp: fu })) toast("Segnato. Ti ricordo di richiamare il " + fmt(fu, { day: "numeric", month: "long" }) + "."); }
+    else if (a === "preply") openEditor("partners", p.id, { status: "risposto" }, "reply");
+    else if (a === "prate") { const v = p.rating === b.dataset.v ? "" : b.dataset.v; if (await patch("partners", p.id, { rating: v }) && v === "no" && archived({ ...p, rating: v })) toast("Spostato nell'archivio."); }
+  }
 });
 document.addEventListener("change", e => {
   const t = e.target;
@@ -737,12 +944,27 @@ document.addEventListener("change", e => {
   else if (t.matches('[data-act="outcome"]')) patch("attempts", t.dataset.id, { outcome: t.value });
   else if (t.matches('[data-act="pstatus"]')) patch("prizes", t.dataset.id, { status: t.value });
   else if (t.matches('[data-act="cstatus"]')) patch("contacts", t.dataset.id, { status: t.value });
+  else if (t.matches('[data-act="pstat"]')) { const p = S.partners.find(x => x.id === t.dataset.id); patch("partners", t.dataset.id, t.value === "contattato" ? { status: t.value, ...sentPatch(p) } : { status: t.value }); }
   else if (t.id === "areaFilter") { ui.area = t.value; renderBoard(); }
   else if (t.id === "outcomeFilter") { ui.outcome = t.value; renderAttempts(); }
   else if (t.id === "kindFilter") { ui.ckind = t.value; renderContacts(); }
 });
 let searchT = 0;
 $("#taskSearch").addEventListener("input", e => { clearTimeout(searchT); searchT = setTimeout(() => { ui.q = e.target.value; renderBoard(); }, 150); });
+$("#quickAdd").addEventListener("submit", e => {
+  e.preventDefault();
+  const box = $("#quickIn"), raw = box.value.trim();
+  if (!raw) { box.focus(); toast("Incolla il link del profilo Instagram, oppure @nome."); return; }
+  if (/instagram\.com\/(p|reels?|tv|stories)\//i.test(raw)) { toast("Questo è il link di un post: apri il profilo dell'artista e copia quel link."); return; }
+  const h = /instagram\.com/i.test(raw) || raw.startsWith("@") || /^[A-Za-z0-9._]{2,30}$/.test(raw) ? igHandle(raw) : "";
+  if (h) {
+    const dup = S.partners.find(p => p.handle === h);
+    if (dup) { toast("È già nell'elenco."); openEditor("partners", dup.id); }
+    else openEditor("partners", null, { name: h, handle: h, channel: "instagram", source: `https://www.instagram.com/${h}/` }, "name");
+  } else if (safeUrl(raw)) openEditor("partners", null, { site: raw, channel: "email" }, "name");
+  else openEditor("partners", null, { name: raw }, "handle");
+  box.value = "";
+});
 
 /* ---------- Connettori ---------- */
 function calInput() { const s = new Date(); s.setHours(0, 0, 0, 0); return { fullText: "Boleòn", orderBy: "startTime", startTime: stamp(s), endTime: stamp(new Date(s.getTime() + 60 * 86400000)), pageSize: 20 }; }
@@ -788,10 +1010,13 @@ function notifyBody() {
   const late = S.tasks.filter(t => open(t) && mine(t) && daysTo(t.due) !== null && daysTo(t.due) < 0).length;
   const dueToday = S.tasks.filter(t => open(t) && mine(t) && daysTo(t.due) === 0).length;
   const calls = S.attempts.filter(a => a.outcome === "attesa" && a.followUp && daysTo(a.followUp) <= 0).length;
+  const replies = S.partners.filter(p => p.status === "risposto").length;
+  const pcalls = S.partners.filter(p => p.status === "contattato" && p.followUp && daysTo(p.followUp) <= 0).length;
   const parts = [];
   if (late) parts.push(`${late} ${late === 1 ? "attività in ritardo" : "attività in ritardo"}`);
   if (dueToday) parts.push(`${dueToday} da fare oggi`);
-  if (calls) parts.push(`${calls} ${calls === 1 ? "richiamo" : "richiami"}`);
+  if (calls + pcalls) parts.push(`${calls + pcalls} ${calls + pcalls === 1 ? "richiamo" : "richiami"}`);
+  if (replies) parts.push(`${replies} ${replies === 1 ? "artista ti ha risposto" : "artisti ti hanno risposto"}`);
   return parts.length ? "Boleòn: " + parts.join(", ") + "." : "";
 }
 async function notifyOnce(force) {
