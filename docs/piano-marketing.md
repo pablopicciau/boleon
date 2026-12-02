@@ -945,8 +945,19 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 
 **Come completare le voci ⏳**
 - [x] **Token Cloudflare**: inserito e usato il 1° dicembre 2026 (token "Claude boleon 2").
-- [x] 👤 **Cancella i vecchi token** (fatto il 2/12) in Cloudflare (icona del profilo → Profilo → Token API): tieni solo
-      "Claude boleon 2". Un token vecchio era stato incollato in chat, quindi non va più usato.
+- [x] 👤 **Cancella i vecchi token** (fatto il 2/12) in Cloudflare (icona del profilo → Profilo → Token API).
+      Un token vecchio era stato incollato in chat, quindi non va più usato. ⚠️ Il consiglio "tieni solo
+      'Claude boleon 2'" era sbagliato: insieme ai vecchi è andato via anche il token che Cloudflare usa
+      per **pubblicare il sito**, e dal 2/12 le pubblicazioni falliscono (il sito resta online con la
+      versione precedente, ma le modifiche nuove, anche da Keystatic, non escono).
+- [ ] 👤 **URGENTE: ricrea il token di pubblicazione** (5 minuti):
+  1. Apri [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers e Pages** → **boleon**.
+  2. Vai su **Settings** (Impostazioni) → **Build** → riquadro **Build configuration** → matita (Edit).
+  3. Alla voce **API token** scegli **Create new token**: Cloudflare lo crea da solo con i permessi
+     giusti. Poi **Save**.
+  4. Vai sulla scheda delle build (**Deployments** o **Builds**): sull'ultima build fallita premi i tre
+     puntini **…** → **Retry build**. Oppure scrivi a Claude "token rifatto" e rilancia lui.
+  5. D'ora in poi, nella pulizia dei token, **non cancellare quelli con "build" o "Workers" nel nome**.
 - [x] ~~Chiave Umami~~: non serve. Sul piano gratuito (Hobby) le API keys non ci sono: **non passare a
       Pro**, il report mensile usa le statistiche gratuite di Cloudflare.
 - [ ] **Gmail**: claude.ai → **Impostazioni → Connettori → Gmail → Connetti** → scegli
