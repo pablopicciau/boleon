@@ -933,7 +933,7 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 | **Google Calendar** (pablopicciau@gmail.com) | ✅ 14 eventi | Premio Mestre (28/11), un promemoria ogni lunedì per le 8 settimane (§10.1), routine del primo lunedì del mese da febbraio, Arte Fiera, bandi di primavera, Premio Kafka, Paratissima |
 | **Controllo mensile automatico** | ✅ Il 2 di ogni mese alle 10:17 | Sessione automatica: sito, robot delle AI, pubblicazioni, visite, presenza nelle ricerche, traduzioni → report in `docs/report/` + notifica sul telefono |
 | **Token Cloudflare** (solo boleon.it) | ✅ Inserito il 1° dicembre 2026 | Sblocco dei robot delle AI (strada A) **fatto** il 1/12 e controllato ogni mese |
-| **Chiave Umami** (sola lettura) | ⏳ Da inserire | Visite del mese (anche da ChatGPT, Perplexity, Gemini…) nel report automatico |
+| ~~Chiave Umami~~ | ❌ Non serve (2/12/2026) | Su Umami le chiavi API sono solo nel piano Pro (20 $ al mese): scartate, per la regola "solo abbonamento Claude". Nel report mensile Claude usa le **statistiche gratuite di Cloudflare** (traffico complessivo, robot compresi). Le persone vere e le visite da ChatGPT, Perplexity e Gemini le vedi tu, gratis, su cloud.umami.is (§8.7) |
 | **Gmail** (boleon.art@gmail.com) | ⏳ Da collegare | Claude prepara le bozze delle email (stampa, spazi, premi); le invii tu |
 | **App desktop di Claude + browser** | ⏳ Da installare | Claude fa i lavori "da pannello" senza API (Bing, Search Console, Crawler Hints, Pinterest, profili d'arte) |
 | **Cruscotto Boleòn** (app privata dentro Claude) | ✅ Attivo dal 1/12/2026 | Attività del piano, tentativi e richiami, premi e bandi, contatti, test sulle AI; agenda e controllo mensile in diretta; "Chiedi a Claude" per il piano del giorno e le bozze. Installabile come app dall'app desktop di Claude. **Link: https://claude.ai/artifact/EamApGmDaznwk1umrdrfT8** |
@@ -944,8 +944,8 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 - [x] **Token Cloudflare**: inserito e usato il 1° dicembre 2026 (token "Claude boleon 2").
 - [ ] 👤 **Cancella i vecchi token** in Cloudflare (icona del profilo → Profilo → Token API): tieni solo
       "Claude boleon 2". Un token vecchio era stato incollato in chat, quindi non va più usato.
-- [ ] **Chiave Umami**: cloud.umami.is → **Settings → API keys → Create key**; poi chiedi a Claude di
-      aprire il modulo sicuro (non incollarla mai in chat). Se il tuo piano non ha "API keys", si salta.
+- [x] ~~Chiave Umami~~: non serve. Sul piano gratuito (Hobby) le API keys non ci sono: **non passare a
+      Pro**, il report mensile usa le statistiche gratuite di Cloudflare.
 - [ ] **Gmail**: claude.ai → **Impostazioni → Connettori → Gmail → Connetti** → scegli
       **boleon.art@gmail.com** (non l'indirizzo personale).
 - [ ] **App desktop**: scaricala da **claude.ai/download**, accedi con lo stesso account, poi in
