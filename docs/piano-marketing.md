@@ -60,7 +60,7 @@ Ha ragione: è **esattamente** il pezzo che manca, e questo piano serve a costru
       anche il blocco "Cloudflare Managed content" dal robots.txt. → [§8.0](#80-cloudflare-sbloccare-i-robot-delle-ai-10-minuti)
 - [ ] 👤 **URGENTE, se ti interessa**: [Premio Mestre di Pittura 2027](https://www.premiomestredipittura.eu/iscrizione). Iscrizione solo online **entro domenica 29 novembre 2026**, quota 50 €. È aperto ad artisti da tutta Italia e dall'estero, senza limiti di età o di stile. La mostra dei finalisti si tiene al MUVE di Mestre dal 9 aprile al 16 maggio 2027. Leggi il regolamento ufficiale prima di pagare, e chiedi alla segreteria se puoi esporre col nome d'arte. → [§5.3 C2](#c2-premi-e-open-call-seri)
 - [ ] 👤 **Bing Webmaster Tools** (10 minuti: importi tutto da Google Search Console). → [§8.1](#81-bing-webmaster-tools-10-minuti)
-- [ ] 👤 **Cloudflare → Crawler Hints** acceso (2 minuti: avvisa Bing a ogni modifica del sito). → [§8.2](#82-cloudflare-crawler-hints-2-minuti)
+- [x] ✅ **Cloudflare → Crawler Hints** acceso il 2 dicembre 2026 (verificato da Claude). → [§8.2](#82-cloudflare-crawler-hints-2-minuti)
 - [ ] 👤 **Bio Instagram** con la frase-firma e il link (5 minuti). → [§12.1](#121-instagram)
 - [ ] 👤 Mandami le **dimensioni delle 3 opere** e decidi la **tiratura delle stampe**. → [§6](#6-il-sito-cosa-aggiungere-nel-tempo) e [§7](#7-collezionisti-e-investimento-i-segnali-onesti-di-serietà)
 
@@ -551,9 +551,11 @@ Bing alimenta **Copilot** e una parte delle ricerche di **ChatGPT**.
 
 Avvisa automaticamente Bing (e gli altri motori che usano **IndexNow**) ogni volta che il sito cambia.
 
-- [ ] 1. Entra in **dash.cloudflare.com** → scegli **boleon.it**.
-- [ ] 2. Menu a sinistra **Caching** → **Configuration**.
-- [ ] 3. Trova **Crawler Hints** e attiva l'interruttore. Fine.
+> ✅ **Acceso il 2 dicembre 2026** (verificato da Claude via API).
+
+- [x] 1. Entra in **dash.cloudflare.com** → scegli **boleon.it**.
+- [x] 2. Menu a sinistra **Caching** → **Configuration**.
+- [x] 3. Trova **Crawler Hints** e attiva l'interruttore. Fine.
 
 ### 8.3 Google Search Console (5 minuti al mese)
 
@@ -934,7 +936,7 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 | **Controllo mensile automatico** | ✅ Il 2 di ogni mese alle 10:17 | Sessione automatica: sito, robot delle AI, pubblicazioni, visite, presenza nelle ricerche, traduzioni → report in `docs/report/` + notifica sul telefono |
 | **Token Cloudflare** (solo boleon.it) | ✅ Inserito il 1° dicembre 2026 | Sblocco dei robot delle AI (strada A) **fatto** il 1/12 e controllato ogni mese |
 | ~~Chiave Umami~~ | ❌ Non serve (2/12/2026) | Su Umami le chiavi API sono solo nel piano Pro (20 $ al mese): scartate, per la regola "solo abbonamento Claude". Nel report mensile Claude usa le **statistiche gratuite di Cloudflare** (traffico complessivo, robot compresi). Le persone vere e le visite da ChatGPT, Perplexity e Gemini le vedi tu, gratis, su cloud.umami.is (§8.7) |
-| **Gmail** (boleon.art@gmail.com) | ⏳ Da collegare | Claude prepara le bozze delle email (stampa, spazi, premi); le invii tu |
+| **Gmail** (boleon.art@gmail.com) | ⏳ Da rifare (2/12: collegamento rimasto a metà) | Claude prepara le bozze delle email (stampa, spazi, premi); le invii tu |
 | **App desktop di Claude + browser** | ⏳ Da installare | Claude fa i lavori "da pannello" senza API (Bing, Search Console, Crawler Hints, Pinterest, profili d'arte) |
 | **Cruscotto Boleòn** (app privata dentro Claude) | ✅ Attivo dal 1/12/2026 | Attività del piano, tentativi e richiami, premi e bandi, contatti, test sulle AI; agenda e controllo mensile in diretta; "Chiedi a Claude" per il piano del giorno e le bozze. Installabile come app dall'app desktop di Claude. **Link: https://claude.ai/artifact/EamApGmDaznwk1umrdrfT8** |
 | ~~Test AI automatico via API~~ | ❌ Scartato (1/12/2026) | Regola dell'utente: solo l'abbonamento Claude, niente API a pagamento. Il test resta manuale, guidato dal cruscotto (domande da copiare + tabella dei risultati) |
@@ -942,12 +944,13 @@ moduli sicuri di Claude, mai in chat; si revocano quando vuoi.
 
 **Come completare le voci ⏳**
 - [x] **Token Cloudflare**: inserito e usato il 1° dicembre 2026 (token "Claude boleon 2").
-- [ ] 👤 **Cancella i vecchi token** in Cloudflare (icona del profilo → Profilo → Token API): tieni solo
+- [x] 👤 **Cancella i vecchi token** (fatto il 2/12) in Cloudflare (icona del profilo → Profilo → Token API): tieni solo
       "Claude boleon 2". Un token vecchio era stato incollato in chat, quindi non va più usato.
 - [x] ~~Chiave Umami~~: non serve. Sul piano gratuito (Hobby) le API keys non ci sono: **non passare a
       Pro**, il report mensile usa le statistiche gratuite di Cloudflare.
 - [ ] **Gmail**: claude.ai → **Impostazioni → Connettori → Gmail → Connetti** → scegli
-      **boleon.art@gmail.com** (non l'indirizzo personale).
+      **boleon.art@gmail.com** (non l'indirizzo personale). Nella schermata di Google **spunta tutte
+      le caselle** dei permessi: senza, il collegamento resta a metà (successo il 2/12).
 - [ ] **App desktop**: scaricala da **claude.ai/download**, accedi con lo stesso account, poi in
       **Impostazioni → Claude Code → Remote Control** attiva il collegamento. Scrivi a Claude "app
       aperta": ti guida a collegare il browser e a fare l'accesso ai siti (una volta sola).
